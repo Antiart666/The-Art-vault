@@ -131,11 +131,16 @@ def url_path(path):
     return path.replace("%", "%25").replace("#", "%23").replace("?", "%3F")
 
 
-LIGHTBOX_HTML = """
+def arrow_logo(alt):
+    # Guldsignaturen används som pil; vänsterpilar spegelvänds i style.css.
+    return f'<img class="arrow-logo" src="logga gild.png" alt="{alt}" />'
+
+
+LIGHTBOX_HTML = f"""
 <div id="lightbox">
     <button id="lb-close" class="lb-btn" onclick="closeLightbox()">x</button>
-    <button id="lb-prev" class="lb-btn" onclick="changeImg(-1)"><</button>
-    <button id="lb-next" class="lb-btn" onclick="changeImg(1)">></button>
+    <button id="lb-prev" class="lb-btn" onclick="changeImg(-1)">{arrow_logo("Föregående")}</button>
+    <button id="lb-next" class="lb-btn" onclick="changeImg(1)">{arrow_logo("Nästa")}</button>
     <img id="lb-img" src="" alt="Bild" />
     <div id="lb-caption"></div>
     <div id="lb-size" hidden></div>
@@ -304,7 +309,7 @@ def hub_card(item):
     return (
         f'<a class="hub-card" href="{item["url"]}">'
         f'<img src="{item["cover"]}" alt="" decoding="async" />'
-        f'<span class="hub-card-title">{label}</span>'
+        f'<span class="hub-card-title">{label}{arrow_logo("Nästa")}</span>'
         '</a>'
     )
 

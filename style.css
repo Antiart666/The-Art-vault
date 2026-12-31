@@ -553,6 +553,13 @@ body[data-theme="dark"] .switch-thumb {
 }
 
 #lb-close { top: 16px; right: 14px; }
+#lb-prev, #lb-next {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+}
 #lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
 #lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
 
@@ -686,8 +693,36 @@ body:has(.hub) .top-shell {
     color: var(--accent);
 }
 
-.hub-card-title::after {
-    content: "→";
+/* ─── Guldsignaturen som pil ─── */
+.hub-card .arrow-logo,
+#lightbox .arrow-logo {
+    display: block;
+    flex: none;
+    width: 36px;
+    height: 54px;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+    object-fit: contain;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#lightbox #lb-prev .arrow-logo {
+    transform: scaleX(-1);
+}
+
+.hub-card:hover .arrow-logo,
+.hub-card:focus-visible .arrow-logo,
+#lightbox .lb-btn:hover .arrow-logo,
+#lightbox .lb-btn:focus-visible .arrow-logo {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+#lightbox #lb-prev:hover .arrow-logo,
+#lightbox #lb-prev:focus-visible .arrow-logo {
+    transform: scaleX(-1) scale(1.1);
 }
 
 .hub-card:hover,
@@ -771,7 +806,7 @@ body:has(.hub) .top-shell {
     text-align: left;
 }
 
-.home-grid .hub-card img {
+.home-grid .hub-card img:not(.arrow-logo) {
     height: 220px;
     max-height: 220px;
     aspect-ratio: auto;
