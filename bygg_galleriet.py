@@ -1,5 +1,6 @@
 import hashlib
 import os
+import urllib.parse
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -26,6 +27,42 @@ def sort_text(value):
 
 
 TARGETS = ["Antiart_tavlor", "Loströms_miniatyrer", "Utställning_Wadköping"]
+
+# Mapparna i listan visas tillsammans i ett galleri under Antiart.
+PAINTINGS_FOLDERS = ["Mixed_Media", "Original", "Paintings"]
+
+
+def merge_paintings(categories):
+    seen = set()
+    paintings = []
+    for folder in PAINTINGS_FOLDERS:
+        for img in categories.pop(folder, []):
+            # Samma fil kan ligga i flera mappar; visa den bara en gång.
+            with open(urllib.parse.unquote(img["src"]), "rb") as image_file:
+                digest = hashlib.sha1(image_file.read()).hexdigest()
+            if digest not in seen:
+                seen.add(digest)
+                paintings.append(img)
+    if paintings:
+        categories["Paintings"] = sorted(paintings, key=lambda img: sort_text(img["title"]))
+
+
+def redirect_page(filename, target):
+    # Gamla länkar och bokmärken ska fortsätta fungera.
+    html = f"""<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0; url={target}" />
+    <title>Sidan har flyttat</title>
+</head>
+<body>
+    <p>Sidan har flyttat till <a href="{target}">Paintings</a>.</p>
+</body>
+</html>
+"""
+    with open(filename, "w", encoding="utf-8") as out:
+        out.write(html)
 
 
 def asset_version():
@@ -234,6 +271,8 @@ def bygg():
                 found.sort(key=lambda img: sort_text(img["title"]))
                 data[target][cat_name] = found
 
+    merge_paintings(data.get("Antiart_tavlor", {}))
+
     anti_categories = []
     lostrom_categories = []
     for folder, categories in data.items():
@@ -320,6 +359,9 @@ def bygg():
         with open(item["url"], "w", encoding="utf-8") as out:
             out.write(page_html)
 
+    if "Paintings" in data.get("Antiart_tavlor", {}):
+        for old_name in ("Mixed_Media", "Original"):
+            redirect_page(slug_page("Antiart_tavlor", old_name), slug_page("Antiart_tavlor", "Paintings"))
     print("Klart! Portalen är ombyggd med artistsektioner och mobilnavigering.")
 
 
