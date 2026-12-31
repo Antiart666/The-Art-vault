@@ -10,18 +10,10 @@ function applyTheme(theme) {
     });
 }
 
-function initTheme() {
-    const stored = localStorage.getItem('portal-theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = stored || (prefersDark ? 'dark' : 'light');
-    applyTheme(initial);
-}
-
+// Ljust läge sparas medvetet inte: varje ny sidvisning börjar mörkt.
 function toggleTheme() {
-    const current = document.body.getAttribute('data-theme') || 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     applyTheme(next);
-    localStorage.setItem('portal-theme', next);
 }
 
 function openLightbox(src, title, galleryArray) {
@@ -105,7 +97,9 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
     initSwipe();
     showActivePill();
 });
+
+// Även sidor som återställs med bakåtknappen ska vara mörka.
+window.addEventListener('pageshow', () => applyTheme('dark'));

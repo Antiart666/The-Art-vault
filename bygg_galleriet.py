@@ -39,16 +39,18 @@ def merge_paintings(categories):
         categories["Paintings"] = sorted(paintings, key=lambda img: sort_text(img["title"]))
 
 
-def redirect_page(filename, target):
+def redirect_page(filename, target, ts):
     # Gamla länkar och bokmärken ska fortsätta fungera.
     html = f"""<!DOCTYPE html>
 <html lang="sv">
 <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
     <meta http-equiv="refresh" content="0; url={target}" />
     <title>Sidan har flyttat</title>
+    <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
-<body>
+<body class="theme-anti" data-theme="dark">
     <p>Sidan har flyttat till <a href="{target}">Paintings</a>.</p>
 </body>
 </html>
@@ -84,6 +86,7 @@ LIGHTBOX_HTML = """
 
 
 def app_bar(active_artist):
+    hem_active = "accent" if active_artist == "home" else ""
     anti_active = "accent" if active_artist == "anti" else ""
     lostrom_active = "accent" if active_artist == "lostrom" else ""
     return f"""
@@ -91,11 +94,11 @@ def app_bar(active_artist):
         <img src="logga med bild.png" alt="Logga" class="top-shell-image" decoding="async" />
         <div class="top-shell-controls">
             <nav class="top-nav" aria-label="Huvudnavigation">
-                <a class="btn" href="index.html">Hem</a>
+                <a class="btn {hem_active}" href="index.html">Hem</a>
                 <a class="btn {lostrom_active}" href="val_suss.html">Miniatyrer</a>
                 <a class="btn {anti_active}" href="val_anti.html">Antiart</a>
             </nav>
-            <button class="theme-switch" type="button" data-theme-toggle aria-pressed="false" aria-label="Växla ljust och mörkt tema" onclick="toggleTheme()">
+            <button class="theme-switch" type="button" data-theme-toggle aria-pressed="true" aria-label="Växla ljust och mörkt tema" onclick="toggleTheme()">
                 <span class="switch-track"><span class="switch-thumb"></span></span>
                 <span class="switch-label">Tema</span>
             </button>
@@ -160,10 +163,11 @@ def build_homepage(ts):
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
     <title>Miniatyrer och Antiart</title>
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
-<body class="theme-home">
+<body class="theme-home" data-theme="dark">
     {app_bar('home')}
     <div id="drawer" class="drawer">
         <h3>Portalmeny</h3>
@@ -211,10 +215,11 @@ def artist_hub(filename, body_class, title, subtitle, logo, artist_key, items, t
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
-<body class="{body_class}">
+<body class="{body_class}" data-theme="dark">
     {app_bar(artist_key)}
     {artist_drawer(items, '', title + ' arkiv')}
     <main class="page" style="display:block;">
@@ -317,7 +322,7 @@ def bygg():
             safe_title = img["title"].replace("'", "\\'")
             card_parts.append(
                 f'<article class="card gallery-card" onclick="openLightbox(\'{safe_src}\', \'{safe_title}\', currentGallery)">'
-                f'<img src="{img["src"]}" alt="{img["title"]}" loading="lazy" decoding="async" />'
+                f'<div class="gallery-media"><img src="{img["src"]}" alt="{img["title"]}" loading="lazy" decoding="async" /></div>'
                 f'<div class="gallery-title">{img["title"]}</div>'
                 '</article>'
             )
@@ -329,10 +334,11 @@ def bygg():
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
     <title>{artist_name} - {display_category(item['cat'])}</title>
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
-<body class="{theme_class}">
+<body class="{theme_class}" data-theme="dark">
     {app_bar(artist_key)}
     {artist_drawer(artist_items, item['url'], artist_name + ' arkiv')}
     <main class="page">
@@ -353,7 +359,7 @@ def bygg():
 
     if "Paintings" in data.get("Antiart_tavlor", {}):
         for old_name in ("Mixed_Media", "Original"):
-            redirect_page(slug_page("Antiart_tavlor", old_name), slug_page("Antiart_tavlor", "Paintings"))
+            redirect_page(slug_page("Antiart_tavlor", old_name), slug_page("Antiart_tavlor", "Paintings"), ts)
     print("Klart! Portalen är ombyggd med artistsektioner och mobilnavigering.")
 
 
