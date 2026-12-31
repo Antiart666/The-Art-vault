@@ -241,8 +241,31 @@ def build_homepage(ts):
 """
 
 
-def artist_hub(filename, body_class, title, subtitle, logo, artist_key, items, ts):
-    nav_links = "".join([f'<a class="artist-link" href="{item["url"]}">{display_category(item["cat"])}</a>' for item in items])
+# ÄNDRA PRESENTATIONSTEXT HÄR. HTML-sidorna skrivs över vid varje bygge.
+PRESENTATIONER = {
+    "anti": ("Om Antiart", "Här kommer en kort presentation om Antiart..."),
+    "lostrom": ("Om Loströms Miniatyrer", "Här kommer en kort presentation om Loströms Miniatyrer..."),
+}
+
+# Ordningen på gallerikorten. Nya kategorier hamnar sist.
+HUB_ORDER = ["Paintings", "Miniart", "Diverse", "Bord", "Dioraman", "Samling"]
+
+
+def hub_card(item):
+    # "Samling" är bilder direkt i huvudmappen, så mappnamnet säger mer.
+    label = display_category(item["folder"] if item["cat"] == "Samling" else item["cat"])
+    return (
+        f'<a class="hub-card" href="{item["url"]}">'
+        f'<img src="{item["cover"]}" alt="" decoding="async" />'
+        f'<span class="hub-card-title">{label}</span>'
+        '</a>'
+    )
+
+
+def artist_hub(filename, body_class, title, subtitle, portrait, artist_key, items, ts):
+    ordered = sorted(items, key=lambda item: HUB_ORDER.index(item["cat"]) if item["cat"] in HUB_ORDER else len(HUB_ORDER))
+    cards = "".join(hub_card(item) for item in ordered)
+    about_title, about_text = PRESENTATIONER[artist_key]
     html = f"""
 <!DOCTYPE html>
 <html lang="sv">
@@ -257,17 +280,18 @@ def artist_hub(filename, body_class, title, subtitle, logo, artist_key, items, t
 <body class="{body_class}" data-theme="dark">
     {app_bar(artist_key)}
     {artist_drawer(items, '', title + ' arkiv')}
-    <main class="page" style="display:block;">
-        <section class="artist-hub-wrap">
-            <article class="card artist-hub-module">
-                <div class="artist-hub-media"><img src="{logo}" alt="{title}" decoding="async" /></div>
-                <div class="artist-hub-body">
-                    <h1>{title}</h1>
-                    <p>{subtitle}</p>
-                    <div class="artist-nav"><a class="artist-link home-link" href="index.html">Hem</a>{nav_links}</div>
-                </div>
-            </article>
+    <main class="hub">
+        <section class="hub-galleries">
+            <h1>{title}</h1>
+            <p>{subtitle}</p>
+            <nav class="hub-grid" aria-label="Gallerier">{cards}</nav>
         </section>
+        <aside class="hub-about">
+            <img src="{portrait}" alt="Porträtt, {title}" decoding="async" />
+            <!-- ÄNDRA PRESENTATIONSTEXT HÄR (i PRESENTATIONER i bygg_galleriet.py) -->
+            <h2>{about_title}</h2>
+            <p>{about_text}</p>
+        </aside>
     </main>
     {bottom_nav('artist', filename)}
     <script src="app.js?v={ts}"></script>
@@ -314,7 +338,7 @@ def bygg():
     lostrom_categories = []
     for folder, categories in data.items():
         for cat_name in sorted(categories.keys(), key=lambda name: sort_text(display_category(name))):
-            item = {"folder": folder, "cat": cat_name, "url": slug_page(folder, cat_name)}
+            item = {"folder": folder, "cat": cat_name, "url": slug_page(folder, cat_name), "cover": categories[cat_name][0]["src"]}
             if "Antiart" in folder:
                 anti_categories.append(item)
             else:

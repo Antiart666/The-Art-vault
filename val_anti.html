@@ -11,7 +11,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d1117">
     <meta name="apple-mobile-web-app-title" content="The Art Vault">
-    <link rel="stylesheet" href="style.css?v=5bb449df" />
+    <link rel="stylesheet" href="style.css?v=93f19ed7" />
 </head>
 <body class="theme-anti" data-theme="dark">
     
@@ -42,17 +42,18 @@
     </div>
     <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
     
-    <main class="page" style="display:block;">
-        <section class="artist-hub-wrap">
-            <article class="card artist-hub-module">
-                <div class="artist-hub-media"><img src="antichrister.jpg" alt="Antiart" decoding="async" /></div>
-                <div class="artist-hub-body">
-                    <h1>Antiart</h1>
-                    <p>Måleri, mixed media och miniart i flera kategorier.</p>
-                    <div class="artist-nav"><a class="artist-link home-link" href="index.html">Hem</a><a class="artist-link" href="antiart_tavlor_diverse.html">Diverse</a><a class="artist-link" href="antiart_tavlor_miniart.html">Miniart</a><a class="artist-link" href="antiart_tavlor_paintings.html">Paintings</a></div>
-                </div>
-            </article>
+    <main class="hub">
+        <section class="hub-galleries">
+            <h1>Antiart</h1>
+            <p>Måleri, mixed media och miniart i flera kategorier.</p>
+            <nav class="hub-grid" aria-label="Gallerier"><a class="hub-card" href="antiart_tavlor_paintings.html"><img src="Antiart_tavlor/Mixed_Media/Be careful or else.jpg" alt="" decoding="async" /><span class="hub-card-title">Paintings</span></a><a class="hub-card" href="antiart_tavlor_miniart.html"><img src="Antiart_tavlor/Miniart/a helping hand.jpg" alt="" decoding="async" /><span class="hub-card-title">Miniart</span></a><a class="hub-card" href="antiart_tavlor_diverse.html"><img src="Antiart_tavlor/Diverse/All work and no play.jpg" alt="" decoding="async" /><span class="hub-card-title">Diverse</span></a></nav>
         </section>
+        <aside class="hub-about">
+            <img src="antichrister.jpg" alt="Porträtt, Antiart" decoding="async" />
+            <!-- ÄNDRA PRESENTATIONSTEXT HÄR (i PRESENTATIONER i bygg_galleriet.py) -->
+            <h2>Om Antiart</h2>
+            <p>Här kommer en kort presentation om Antiart...</p>
+        </aside>
     </main>
     
     <nav class="bottom-nav">
@@ -61,6 +62,6 @@
         <button type="button" onclick="toggleDrawer()">Meny</button>
     </nav>
     
-    <script src="app.js?v=5bb449df"></script>
+    <script src="app.js?v=93f19ed7"></script>
 </body>
 </html>

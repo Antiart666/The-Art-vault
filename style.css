@@ -332,28 +332,6 @@ body[data-theme="dark"] .switch-thumb {
     background: rgba(255, 255, 255, 0.8);
 }
 
-.artist-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 14px;
-}
-
-.artist-link {
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 0.9rem;
-}
-
-.artist-link.active {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-color: transparent;
-    font-weight: 700;
-}
-
 .gallery-grid {
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 28px;
@@ -600,106 +578,139 @@ body[data-theme="dark"] .switch-thumb {
     --md-elev-3: 0px 1px 3px rgba(0,0,0,.3), 0px 4px 8px 3px rgba(0,0,0,.15);
 }
 
-.artist-hub-wrap {
+/* ─── Landningssidor: gallerikort först, porträtt vid sidan ─── */
+/* Mindre banner så att gallerikorten syns utan att man behöver skrolla. */
+body:has(.hub) .top-shell {
+    max-width: 600px;
+    margin-bottom: 24px;
+}
+
+.hub {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 0 14px 40px;
     display: grid;
-    margin-top: 16px;
+    gap: 28px;
 }
 
-.artist-hub-module {
-    height: auto;
-    padding: clamp(18px, 3.2vw, 30px);
-    background: var(--surface-2);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: clamp(16px, 2.8vw, 28px);
-    align-items: stretch;
-}
-
-.artist-hub-media {
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    min-height: clamp(180px, 28vw, 300px);
-    height: auto;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-}
-
-.artist-hub-media img {
-    width: min(100%, 420px);
-    max-width: 100%;
-    height: auto;
-    max-height: 320px;
-    object-fit: contain;
-    padding: 16px;
-}
-
-.artist-hub-body {
+.hub-galleries {
     min-width: 0;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
 }
 
-.artist-hub-body h1 {
+.hub h1,
+.hub h2 {
     margin: 0;
-    font-size: clamp(1.45rem, 4.4vw, 2.2rem);
     line-height: 1.2;
 }
 
-.artist-hub-body p {
-    margin: 0;
+.hub h1 {
+    font-size: clamp(1.6rem, 4.4vw, 2.3rem);
+}
+
+.hub h2 {
+    color: var(--accent);
+}
+
+.hub p {
+    margin: 8px 0 0;
     color: var(--muted);
-    max-width: 62ch;
     line-height: 1.6;
-    overflow-wrap: anywhere;
 }
 
-.artist-hub-kicker {
-    margin: 0 0 8px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.11em;
-    text-transform: uppercase;
-    color: var(--accent);
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 18px;
+    margin-top: 18px;
 }
 
-.artist-hub-module .breadcrumb {
-    margin-top: 14px;
-    color: var(--text);
-}
-
-.artist-hub-module .breadcrumb a {
-    color: inherit;
-    text-decoration-color: var(--gold);
-}
-
-.artist-hub-module .artist-nav {
-    margin-top: 4px;
-    padding: 12px;
-    border-radius: 16px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    box-shadow: var(--md-elev-1);
+.hub-card {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.artist-hub-module .artist-link {
-    border-radius: 999px;
-    padding: 10px 14px;
+.hub-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
 }
 
-.artist-link.home-link {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-color: transparent;
+.hub-card-title {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+    font-family: var(--serif);
+    font-size: 1.25rem;
     font-weight: 700;
+    color: var(--accent);
+}
+
+.hub-card-title::after {
+    content: "→";
+}
+
+.hub-card:hover,
+.hub-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+
+.hub-about {
+    width: min(100%, 420px);
+    justify-self: center;
+    padding: 20px;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    text-align: center;
+}
+
+.hub-about img {
+    width: min(100%, 240px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    margin: 0 auto 16px;
+    border-radius: 12px;
+}
+
+@media (min-width: 980px) {
+    .hub {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .hub-about {
+        width: 100%;
+    }
+}
+
+/* På mobil visas två kort per rad så att alla gallerier nås snabbt. */
+@media (max-width: 520px) {
+    .hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hub-card-title {
+        padding: 10px 12px;
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hub-card {
+        transition: none;
+    }
 }
 
 /* ─── Startsida: artist-portal-rutor ─── */
