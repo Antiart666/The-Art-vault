@@ -3,8 +3,8 @@ let currentIdx = 0;
 let images = [];
 
 // Se GASTBOK_INSTALLATION.md. Använd endast projektets publika nyckel, aldrig en secret/service_role-nyckel.
-const SUPABASE_URL = '';
-const SUPABASE_PUBLISHABLE_KEY = '';
+const SUPABASE_URL = 'https://skeiekepjxhmvrddgfoc.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_QnwC7J5crsWPJRznTMNqVw_glXoyaFb';
 const GUESTBOOK_PAGE_SIZE = 6;
 
 function serviceConfigured() {
