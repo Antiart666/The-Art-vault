@@ -1,7 +1,7 @@
 # Fyll i mått efter =, till exempel: Bild.jpg = 40x50 cm
 # Lägg till en rad med filnamnet för nya bilder. Samma filnamn delar mått.
 
-10 minutes to sundown... the girls are ready!.jpg =
+10 minutes to sundown... the girls are ready!.jpg = 15x21 cm
 A bent man empowers a gigant leap for a woman!.jpg =
 A day at the beach.jpg =
 A helping hand (2).jpg =
@@ -10,7 +10,7 @@ A helping hand 3.jpg =
 a helping hand.jpg =
 A ride in the sky.jpg = 14x10 cm
 A study in black and white.jpg =
-A view to a kill.jpg =
+A view to a kill.jpg = 19x19 cm
 A yuletide icebath.jpg =
 Abstact hell #3.jpg =
 Abstact hell Firestorm.jpg = 22x18 cm
