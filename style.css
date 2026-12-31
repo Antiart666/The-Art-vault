@@ -10,6 +10,8 @@
     --muted: #b9b2a3;
     --line: rgba(212, 175, 55, 0.2);
     --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    --gallery-gold-glow: 0 0 24px rgba(212, 175, 55, 0.3);
+    --gallery-hover-shadow: 0 0 0 1px var(--gold), 0 22px 42px rgba(0, 0, 0, 0.55), var(--gallery-gold-glow);
     --radius-xl: 28px;
     --radius-md: 14px;
     --bottom-nav-bg: rgba(13, 17, 23, 0.94);
@@ -496,7 +498,7 @@ img {
     .gallery-card:hover {
         transform: translateY(-5px);
         border-color: var(--gold);
-        box-shadow: 0 0 0 1px var(--gold), 0 22px 42px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.3);
+        box-shadow: var(--gallery-hover-shadow);
     }
 }
 
@@ -910,6 +912,51 @@ body:has(.hub) .top-shell {
 }
 
 /* ─── Startsida: centrerade gallerikort ─── */
+.theme-home .top-shell {
+    overflow: visible;
+}
+
+.theme-home .top-shell-image {
+    border-radius: inherit;
+}
+
+.theme-home .top-shell-controls {
+    padding: 24px;
+}
+
+.theme-home .top-nav .btn,
+.theme-home .drawer-links a,
+.theme-home .bottom-nav a,
+.theme-home .bottom-nav button,
+.theme-home .hub-card,
+.theme-home .home-portal-card {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), var(--gallery-gold-glow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-home .top-nav .btn:hover,
+.theme-home .top-nav .btn:focus-visible,
+.theme-home .drawer-links a:hover,
+.theme-home .drawer-links a:focus-visible,
+.theme-home .bottom-nav a:hover,
+.theme-home .bottom-nav a:focus-visible,
+.theme-home .bottom-nav button:hover,
+.theme-home .bottom-nav button:focus-visible,
+.theme-home .hub-card:hover,
+.theme-home .hub-card:focus-visible,
+.theme-home .home-portal-card:hover,
+.theme-home .home-portal-card:focus-visible {
+    box-shadow: var(--gallery-hover-shadow);
+}
+
+.theme-home .drawer {
+    padding: 24px;
+}
+
+.theme-home .drawer-links {
+    gap: 16px;
+}
+
 .theme-home:has(.home-galleries) .top-shell-controls {
     right: 0;
     justify-content: center;
@@ -918,7 +965,7 @@ body:has(.hub) .top-shell {
 .home-galleries {
     width: min(960px, 100%);
     margin: 0 auto;
-    padding: 0 14px 40px;
+    padding: 0 24px 40px;
     text-align: center;
 }
 
@@ -931,7 +978,7 @@ body:has(.hub) .top-shell {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     justify-content: center;
-    gap: 24px;
+    gap: 28px;
     text-align: left;
 }
 
@@ -957,6 +1004,10 @@ body:has(.hub) .top-shell {
     .theme-home:has(.home-galleries) .top-shell-controls {
         align-items: center;
         justify-content: center;
+    }
+
+    .theme-home .top-shell-controls {
+        padding: 16px 24px 24px;
     }
 }
 
@@ -1143,6 +1194,15 @@ body:has(.hub) .top-shell {
     .top-shell,
     .home-portal-card {
         animation: none;
+    }
+
+    .theme-home .top-nav .btn,
+    .theme-home .drawer-links a,
+    .theme-home .bottom-nav a,
+    .theme-home .bottom-nav button,
+    .theme-home .hub-card,
+    .theme-home .home-portal-card {
+        transition: none;
     }
 }
 
