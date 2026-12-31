@@ -337,6 +337,21 @@ body[data-theme="dark"] .switch-thumb {
     gap: 28px;
 }
 
+.gallery-intro {
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 24px;
+}
+
+.gallery-intro h1 {
+    margin: 0;
+}
+
+.gallery-intro p {
+    margin: 8px 0 0;
+    line-height: 1.6;
+}
+
 .gallery-card {
     display: flex;
     flex-direction: column;

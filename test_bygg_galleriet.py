@@ -48,6 +48,8 @@ class GalleryBuildTest(unittest.TestCase):
             image("Antiart_tavlor/Mixed_Media/same.jpg", b"old")
             image("Antiart_tavlor/Mixed_Media/duplicate.jpg", b"same content")
             image("Antiart_tavlor/Mixed_Media/old.jpg", b"old unique")
+            image("Antiart_tavlor/Miniart/small.jpg", b"miniart")
+            image("Loströms_miniatyrer/Miniart/other.jpg", b"other miniart")
             image("Loströms_miniatyrer/Bord/older.jpg", b"older")
             commit(1700000000)
 
@@ -82,6 +84,12 @@ class GalleryBuildTest(unittest.TestCase):
                 "Loströms_miniatyrer/Bord/newer.jpg",
                 "Loströms_miniatyrer/Bord/older.jpg",
             ])
+            note = "De flesta motiven är ca 6 x 9 cm stora – därav namnet Miniart."
+            html = (root / "antiart_tavlor_miniart.html").read_text(encoding="utf-8")
+            self.assertLess(html.index("<h1>Miniart</h1>"), html.index(note))
+            self.assertLess(html.index(note), html.index('<section class="gallery-grid">'))
+            for other_page in ("antiart_tavlor_paintings.html", "miniatyrer_miniart.html"):
+                self.assertNotIn(note, (root / other_page).read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

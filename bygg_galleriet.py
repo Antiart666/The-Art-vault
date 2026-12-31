@@ -392,6 +392,15 @@ def bygg():
             )
         cards = "".join(card_parts)
 
+        gallery_intro = ""
+        if item["folder"] == "Antiart_tavlor" and item["cat"] == "Miniart":
+            gallery_intro = (
+                '            <header class="gallery-intro">'
+                '<h1>Miniart</h1>'
+                '<p>De flesta motiven är ca 6 x 9 cm stora – därav namnet Miniart.</p>'
+                '</header>\n'
+            )
+
         lightbox_images = [{"src": img["src"], "title": img["title"]} for img in images]
         page_html = f"""
 <!DOCTYPE html>
@@ -410,7 +419,7 @@ def bygg():
     <main class="page">
         {artist_sidebar(artist_items, item['url'], artist_name + ' arkiv')}
         <section class="content">
-            <section class="gallery-grid">{cards}</section>
+{gallery_intro}            <section class="gallery-grid">{cards}</section>
         </section>
     </main>
     {bottom_nav('artist', artist_hub_url)}
