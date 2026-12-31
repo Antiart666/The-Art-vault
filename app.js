@@ -24,8 +24,16 @@ function openLightbox(src, title, galleryArray) {
     currentIdx = images.findIndex((img) => img.src === src);
     lbImg.src = src;
     lbCap.innerText = title;
+    updateSize(images[currentIdx]);
     updateCounter();
     lb.style.display = 'flex';
+}
+
+function updateSize(image) {
+    const size = document.getElementById('lb-size');
+    if (!size) return;
+    size.textContent = image?.size || '';
+    size.hidden = !size.textContent;
 }
 
 function updateCounter() {
@@ -45,6 +53,7 @@ function changeImg(dir) {
     if (currentIdx >= images.length) currentIdx = 0;
     document.getElementById('lb-img').src = images[currentIdx].src;
     document.getElementById('lb-caption').innerText = images[currentIdx].title;
+    updateSize(images[currentIdx]);
     updateCounter();
 }
 

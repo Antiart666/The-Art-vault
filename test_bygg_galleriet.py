@@ -1,4 +1,5 @@
 import ast
+import json
 import os
 from pathlib import Path
 import re
@@ -90,6 +91,26 @@ class GalleryBuildTest(unittest.TestCase):
             self.assertLess(html.index(note), html.index('<section class="gallery-grid">'))
             for other_page in ("antiart_tavlor_paintings.html", "miniatyrer_miniart.html"):
                 self.assertNotIn(note, (root / other_page).read_text(encoding="utf-8"))
+
+            (root / "storlekar.txt").write_text(
+                "# Mått\nsame.jpg = 40x50 cm\nold.jpg = \n"
+                "new #name.jpg = 10 x 20 & <30> cm\n",
+                encoding="utf-8",
+            )
+            subprocess.run(
+                ["python", str(root / SCRIPT.name)], cwd=root, check=True,
+                capture_output=True, text=True,
+            )
+            html = (root / "antiart_tavlor_paintings.html").read_text(encoding="utf-8")
+            self.assertIn('<div class="gallery-size">40x50 cm</div>', html)
+            self.assertIn('<div class="gallery-size">10 x 20 &amp; &lt;30&gt; cm</div>', html)
+            self.assertEqual(html.count('class="gallery-size"'), 2)
+            images = json.loads(re.search(r"const currentGallery = (.*?);</script>", html).group(1))
+            by_title = {item["title"]: item for item in images}
+            self.assertEqual(by_title["same"]["size"], "40x50 cm")
+            self.assertEqual(by_title["new #name"]["size"], "10 x 20 & <30> cm")
+            self.assertNotIn("size", by_title["old"])
+            self.assertNotIn("size", by_title["untracked"])
 
 
 if __name__ == "__main__":

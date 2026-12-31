@@ -409,6 +409,14 @@ body[data-theme="dark"] .switch-thumb {
     text-wrap: balance;
 }
 
+.gallery-size {
+    padding: 0 12px 15px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
 .content,
 .portal-card,
 .hero {
@@ -515,6 +523,14 @@ body[data-theme="dark"] .switch-thumb {
     font-size: 1.1rem;
     letter-spacing: 0.3px;
     text-align: center;
+}
+
+#lb-size {
+    margin-top: 5px;
+    color: #b9b2a3;
+    font-size: 0.9rem;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 #lb-counter {

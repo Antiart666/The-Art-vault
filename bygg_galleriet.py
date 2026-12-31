@@ -1,4 +1,6 @@
 import hashlib
+import html
+import json
 import os
 import subprocess
 
@@ -30,6 +32,25 @@ TARGETS = ["Antiart_tavlor", "Loströms_miniatyrer", "Utställning_Wadköping"]
 
 # Mapparna i listan visas tillsammans i ett galleri under Antiart.
 PAINTINGS_FOLDERS = ["Mixed_Media", "Original", "Paintings"]
+
+
+def load_sizes():
+    sizes = {}
+    try:
+        size_file = open("storlekar.txt", encoding="utf-8-sig")
+    except FileNotFoundError:
+        return sizes
+    with size_file:
+        for line_number, line in enumerate(size_file, 1):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            name, separator, size = line.partition("=")
+            name = name.strip()
+            if not separator or not name or name in sizes:
+                raise ValueError(f"Ogiltig eller duplicerad rad i storlekar.txt: {line_number}")
+            sizes[name] = size.strip()
+    return sizes
 
 
 def image_timestamp(path):
@@ -113,6 +134,7 @@ LIGHTBOX_HTML = """
     <button id="lb-next" class="lb-btn" onclick="changeImg(1)">></button>
     <img id="lb-img" src="" alt="Bild" />
     <div id="lb-caption"></div>
+    <div id="lb-size" hidden></div>
     <div id="lb-counter"></div>
 </div>
 """
@@ -305,6 +327,7 @@ def artist_hub(filename, body_class, title, subtitle, portrait, artist_key, item
 def bygg():
     print("Bygger portal med tydlig artiststruktur...")
     ts = asset_version()
+    sizes = load_sizes()
     data = {}
     ext = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".JPG", ".JPEG", ".PNG", ".WEBP")
 
@@ -327,6 +350,7 @@ def bygg():
                         "title": os.path.splitext(file_name)[0],
                         "path": path,
                         "timestamp": image_timestamp(path),
+                        "size": sizes.get(file_name, ""),
                     })
             if found:
                 found.sort(key=image_sort_key)
@@ -384,10 +408,12 @@ def bygg():
         for img in images:
             safe_src = img["src"].replace("'", "\\'")
             safe_title = img["title"].replace("'", "\\'")
+            size_html = f'<div class="gallery-size">{html.escape(img["size"])}</div>' if img["size"] else ""
             card_parts.append(
                 f'<article class="card gallery-card" onclick="openLightbox(\'{safe_src}\', \'{safe_title}\', currentGallery)">'
                 f'<div class="gallery-media"><img src="{img["src"]}" alt="{img["title"]}" loading="lazy" decoding="async" /></div>'
                 f'<div class="gallery-title">{img["title"]}</div>'
+                f'{size_html}'
                 '</article>'
             )
         cards = "".join(card_parts)
@@ -401,7 +427,11 @@ def bygg():
                 '</header>\n'
             )
 
-        lightbox_images = [{"src": img["src"], "title": img["title"]} for img in images]
+        lightbox_images = [
+            {"src": img["src"], "title": img["title"], **({"size": img["size"]} if img["size"] else {})}
+            for img in images
+        ]
+        lightbox_json = json.dumps(lightbox_images, ensure_ascii=True).replace("<", "\\u003c")
         page_html = f"""
 <!DOCTYPE html>
 <html lang="sv">
@@ -425,7 +455,7 @@ def bygg():
     {bottom_nav('artist', artist_hub_url)}
     {LIGHTBOX_HTML}
     <script src="app.js?v={ts}"></script>
-    <script>const currentGallery = {lightbox_images};</script>
+    <script>const currentGallery = {lightbox_json};</script>
 </body>
 </html>
 """

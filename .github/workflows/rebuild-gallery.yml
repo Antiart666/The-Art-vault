@@ -8,6 +8,7 @@ on:
       - 'Loströms_miniatyrer/**'
       - 'Utställning_Wadköping/**'
       - 'bygg_galleriet.py'
+      - 'storlekar.txt'
       # Påverkar cache-versionen i de genererade sidorna.
       - 'style.css'
       - 'app.js'
