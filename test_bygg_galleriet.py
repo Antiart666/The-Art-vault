@@ -1,0 +1,88 @@
+import ast
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+SCRIPT = Path(__file__).with_name("bygg_galleriet.py")
+
+
+class GalleryBuildTest(unittest.TestCase):
+    def test_order_and_paintings_deduplication(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            shutil.copy(SCRIPT, root)
+            for asset in ("style.css", "app.js"):
+                (root / asset).write_text("", encoding="utf-8")
+
+            def git(*args, env=None):
+                return subprocess.run(
+                    ["git", *args], cwd=root, env=env, check=True,
+                    capture_output=True, text=True,
+                )
+
+            def image(path, content):
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(content)
+                return file
+
+            def commit(timestamp):
+                env = os.environ.copy()
+                env.update({
+                    "GIT_AUTHOR_NAME": "Test",
+                    "GIT_AUTHOR_EMAIL": "test@example.com",
+                    "GIT_COMMITTER_NAME": "Test",
+                    "GIT_COMMITTER_EMAIL": "test@example.com",
+                    "GIT_AUTHOR_DATE": f"@{timestamp} +0000",
+                    "GIT_COMMITTER_DATE": f"@{timestamp} +0000",
+                })
+                git("add", "Antiart_tavlor", "Loströms_miniatyrer")
+                git("commit", "-m", "images", env=env)
+
+            git("init", "-q")
+            image("Antiart_tavlor/Mixed_Media/same.jpg", b"old")
+            image("Antiart_tavlor/Mixed_Media/duplicate.jpg", b"same content")
+            image("Antiart_tavlor/Mixed_Media/old.jpg", b"old unique")
+            image("Loströms_miniatyrer/Bord/older.jpg", b"older")
+            commit(1700000000)
+
+            image("Antiart_tavlor/Original/same.jpg", b"different content")
+            image("Antiart_tavlor/Paintings/new #name.jpg", b"same content")
+            image("Loströms_miniatyrer/Bord/newer.jpg", b"newer")
+            commit(1700000100)
+            untracked = image("Antiart_tavlor/Original/untracked.jpg", b"untracked")
+            os.utime(untracked, (1800000000, 1800000000))
+
+            subprocess.run(
+                ["python", str(root / SCRIPT.name)], cwd=root, check=True,
+                capture_output=True, text=True,
+            )
+
+            def gallery(filename):
+                html = (root / filename).read_text(encoding="utf-8")
+                match = re.search(r"const currentGallery = (.*?);</script>", html)
+                self.assertIsNotNone(match)
+                images = ast.literal_eval(match.group(1))
+                cards = re.findall(r'<div class="gallery-media"><img src="([^"]+)"', html)
+                self.assertEqual(cards, [item["src"] for item in images])
+                return [item["src"] for item in images]
+
+            self.assertEqual(gallery("antiart_tavlor_paintings.html"), [
+                "Antiart_tavlor/Original/untracked.jpg",
+                "Antiart_tavlor/Paintings/new %23name.jpg",
+                "Antiart_tavlor/Original/same.jpg",
+                "Antiart_tavlor/Mixed_Media/old.jpg",
+            ])
+            self.assertEqual(gallery("miniatyrer_bord.html"), [
+                "Loströms_miniatyrer/Bord/newer.jpg",
+                "Loströms_miniatyrer/Bord/older.jpg",
+            ])
+
+
+if __name__ == "__main__":
+    unittest.main()

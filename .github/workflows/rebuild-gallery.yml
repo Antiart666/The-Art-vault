@@ -27,6 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Bygg och pusha ändrade HTML-filer
         run: |
@@ -35,7 +36,7 @@ jobs:
 
           # Bygg om från senaste main ifall någon annan hinner pusha före oss.
           for attempt in 1 2 3; do
-            git fetch --depth=1 origin main
+            git fetch origin main
             git reset --hard origin/main
             python bygg_galleriet.py
             git add -- '*.html'

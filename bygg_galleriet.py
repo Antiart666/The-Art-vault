@@ -1,5 +1,6 @@
 import hashlib
 import os
+import subprocess
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -31,12 +32,36 @@ TARGETS = ["Antiart_tavlor", "Loströms_miniatyrer", "Utställning_Wadköping"]
 PAINTINGS_FOLDERS = ["Mixed_Media", "Original", "Paintings"]
 
 
+def image_timestamp(path):
+    result = subprocess.run(
+        ["git", "log", "-1", "--format=%ct", "--", path],
+        check=True, capture_output=True, text=True,
+    )
+    return int(result.stdout.strip()) if result.stdout.strip() else os.path.getmtime(path)
+
+
+def image_sort_key(image):
+    return (-image["timestamp"], sort_text(image["title"]), image["path"])
+
+
 def merge_paintings(categories):
     paintings = []
     for folder in PAINTINGS_FOLDERS:
         paintings.extend(categories.pop(folder, []))
     if paintings:
-        categories["Paintings"] = sorted(paintings, key=lambda img: sort_text(img["title"]))
+        unique = []
+        names = set()
+        hashes = set()
+        for image in sorted(paintings, key=image_sort_key):
+            name = os.path.basename(image["path"])
+            with open(image["path"], "rb") as image_file:
+                digest = hashlib.sha256(image_file.read()).digest()
+            if name in names or digest in hashes:
+                continue
+            names.add(name)
+            hashes.add(digest)
+            unique.append(image)
+        categories["Paintings"] = unique
 
 
 def redirect_page(filename, target, ts):
@@ -259,13 +284,18 @@ def bygg():
             cat_name = os.path.basename(root)
             if cat_name == target:
                 cat_name = "Samling"
-            found = [
-                {"src": url_path(os.path.join(root, file_name).replace("\\", "/")), "title": os.path.splitext(file_name)[0]}
-                for file_name in files
-                if file_name.endswith(ext)
-            ]
+            found = []
+            for file_name in files:
+                if file_name.endswith(ext):
+                    path = os.path.join(root, file_name)
+                    found.append({
+                        "src": url_path(path.replace("\\", "/")),
+                        "title": os.path.splitext(file_name)[0],
+                        "path": path,
+                        "timestamp": image_timestamp(path),
+                    })
             if found:
-                found.sort(key=lambda img: sort_text(img["title"]))
+                found.sort(key=image_sort_key)
                 data[target][cat_name] = found
 
     merge_paintings(data.get("Antiart_tavlor", {}))
@@ -328,6 +358,7 @@ def bygg():
             )
         cards = "".join(card_parts)
 
+        lightbox_images = [{"src": img["src"], "title": img["title"]} for img in images]
         page_html = f"""
 <!DOCTYPE html>
 <html lang="sv">
@@ -350,7 +381,7 @@ def bygg():
     {bottom_nav('artist', artist_hub_url)}
     {LIGHTBOX_HTML}
     <script src="app.js?v={ts}"></script>
-    <script>const currentGallery = {images};</script>
+    <script>const currentGallery = {lightbox_images};</script>
 </body>
 </html>
 """
