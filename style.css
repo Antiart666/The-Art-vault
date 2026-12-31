@@ -745,6 +745,55 @@ body:has(.hub) .top-shell {
     }
 }
 
+/* ─── Startsida: centrerade gallerikort ─── */
+.theme-home:has(.home-galleries) .top-shell-controls {
+    right: 0;
+    justify-content: center;
+}
+
+.home-galleries {
+    width: min(900px, 100%);
+    margin: 0 auto;
+    padding: 0 14px 40px;
+    text-align: center;
+}
+
+.home-galleries h1 {
+    margin: 0 0 20px;
+    font-size: clamp(1.6rem, 4.4vw, 2.3rem);
+}
+
+.home-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    text-align: left;
+}
+
+.home-grid .hub-card {
+    width: 260px;
+}
+
+@media (max-width: 520px) {
+    .theme-home:has(.home-galleries) .top-nav {
+        justify-content: center;
+    }
+
+    .theme-home:has(.home-galleries) .top-shell-controls {
+        align-items: center;
+        justify-content: center;
+    }
+
+    .home-grid {
+        gap: 12px;
+    }
+
+    .home-grid .hub-card {
+        width: calc(50% - 6px);
+    }
+}
+
 /* ─── Startsida: artist-portal-rutor ─── */
 .home-showcase {
     width: min(1240px, calc(100% - 28px));

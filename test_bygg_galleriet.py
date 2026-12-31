@@ -16,7 +16,11 @@ class GalleryBuildTest(unittest.TestCase):
     def test_order_and_paintings_deduplication(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            shutil.copy(SCRIPT, root)
+            source = SCRIPT.read_text(encoding="utf-8")
+            (root / SCRIPT.name).write_text(
+                source.replace("VISA_LOSTROM = False", "VISA_LOSTROM = True"),
+                encoding="utf-8",
+            )
             for asset in ("style.css", "app.js"):
                 (root / asset).write_text("", encoding="utf-8")
 
@@ -111,6 +115,25 @@ class GalleryBuildTest(unittest.TestCase):
             self.assertEqual(by_title["new #name"]["size"], "10 x 20 & <30> cm")
             self.assertNotIn("size", by_title["old"])
             self.assertNotIn("size", by_title["untracked"])
+
+            # Dolt läge: inga länkar, och Loströms sidor skrivs inte över.
+            (root / SCRIPT.name).write_text(
+                source.replace("VISA_LOSTROM = True", "VISA_LOSTROM = False"),
+                encoding="utf-8",
+            )
+            (root / "val_suss.html").write_text("orörd", encoding="utf-8")
+            (root / "miniatyrer_bord.html").write_text("orörd", encoding="utf-8")
+            subprocess.run(
+                ["python", str(root / SCRIPT.name)], cwd=root, check=True,
+                capture_output=True, text=True,
+            )
+            for page in ("val_suss.html", "miniatyrer_bord.html"):
+                self.assertEqual((root / page).read_text(encoding="utf-8"), "orörd")
+            for page in ("index.html", "val_anti.html", "antiart_tavlor_paintings.html"):
+                html = (root / page).read_text(encoding="utf-8")
+                self.assertNotIn('href="val_suss.html"', html)
+            index = (root / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="antiart_tavlor_miniart.html"', index)
 
 
 if __name__ == "__main__":

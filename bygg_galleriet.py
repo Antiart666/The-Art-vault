@@ -30,6 +30,10 @@ def sort_text(value):
 
 TARGETS = ["Antiart_tavlor", "Loströms_miniatyrer", "Utställning_Wadköping"]
 
+# Sätt till True och kör skriptet igen för att visa Loströms Miniatyrer
+# (inklusive Utställning Wadköping). False lämnar deras sidor orörda.
+VISA_LOSTROM = False
+
 # Mapparna i listan visas tillsammans i ett galleri under Antiart.
 PAINTINGS_FOLDERS = ["Mixed_Media", "Original", "Paintings"]
 
@@ -144,13 +148,16 @@ def app_bar(active_artist):
     hem_active = "accent" if active_artist == "home" else ""
     anti_active = "accent" if active_artist == "anti" else ""
     lostrom_active = "accent" if active_artist == "lostrom" else ""
+    lostrom_link = (
+        f'\n                <a class="btn {lostrom_active}" href="val_suss.html">Miniatyrer</a>'
+        if VISA_LOSTROM else ""
+    )
     return f"""
     <header class="top-shell">
         <img src="logga med bild.png" alt="Logga" class="top-shell-image" decoding="async" />
         <div class="top-shell-controls">
             <nav class="top-nav" aria-label="Huvudnavigation">
-                <a class="btn {hem_active}" href="index.html">Hem</a>
-                <a class="btn {lostrom_active}" href="val_suss.html">Miniatyrer</a>
+                <a class="btn {hem_active}" href="index.html">Hem</a>{lostrom_link}
                 <a class="btn {anti_active}" href="val_anti.html">Antiart</a>
             </nav>
             <button class="theme-switch" type="button" data-theme-toggle aria-pressed="true" aria-label="Växla ljust och mörkt tema" onclick="toggleTheme()">
@@ -187,13 +194,13 @@ def artist_drawer(items, current_url, title):
             for item in items
         ]
     )
+    lostrom_link = '\n            <a href="val_suss.html">Miniatyrer nav</a>' if VISA_LOSTROM else ""
     return f"""
     <div id="drawer" class="drawer">
         <h3>{title}</h3>
         <div class="drawer-links">{links}</div>
         <div class="drawer-links" style="margin-top:10px;">
-            <a href="index.html">Hem</a>
-            <a href="val_suss.html">Miniatyrer nav</a>
+            <a href="index.html">Hem</a>{lostrom_link}
             <a href="val_anti.html">Antiart nav</a>
         </div>
     </div>
@@ -205,37 +212,20 @@ def bottom_nav(active_name, artist_url):
     return f"""
     <nav class="bottom-nav">
         <a class="{'active' if active_name == 'home' else ''}" href="index.html">Hem</a>
-        <a class="{'active' if active_name == 'artist' else ''}" href="{artist_url}">Artister</a>
+        <a class="{'active' if active_name == 'artist' else ''}" href="{artist_url}">{'Artister' if VISA_LOSTROM else 'Gallerier'}</a>
         <button type="button" onclick="toggleDrawer()">Meny</button>
     </nav>
     """
 
 
-def build_homepage(ts):
-    return f"""
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <title>Miniatyrer och Antiart</title>
-    {ICON_HEAD}
-    <link rel="stylesheet" href="style.css?v={ts}" />
-</head>
-<body class="theme-home" data-theme="dark">
-    {app_bar('home')}
-    <div id="drawer" class="drawer">
-        <h3>Portalmeny</h3>
-        <div class="drawer-links">
-            <a href="index.html">Hem</a>
+def build_homepage(ts, anti_items):
+    if VISA_LOSTROM:
+        title = "Miniatyrer och Antiart"
+        artist_url = "val_suss.html"
+        drawer_links = """
             <a href="val_suss.html">Miniatyrer</a>
-            <a href="val_anti.html">Antiart</a>
-        </div>
-    </div>
-    <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
-
-    <section class="home-showcase">
+            <a href="val_anti.html">Antiart</a>"""
+        main_content = """<section class="home-showcase">
         <div class="home-stage">
             <div class="home-stage-overlay">
                 <a class="home-portal-card card-lostrom" href="val_suss.html" aria-label="Öppna Loströms Miniatyrer">
@@ -254,9 +244,44 @@ def build_homepage(ts):
                 </a>
             </div>
         </div>
-    </section>
+    </section>"""
+    else:
+        title = "Antiart"
+        artist_url = "val_anti.html"
+        drawer_links = "".join(
+            f'\n            <a href="{item["url"]}">{display_category(item["cat"])}</a>'
+            for item in hub_order(anti_items)
+        )
+        cards = "".join(hub_card(item) for item in hub_order(anti_items))
+        main_content = f"""<!-- DOLD TILLFÄLLIGT: Loströms Miniatyrer. Sätt VISA_LOSTROM = True i bygg_galleriet.py. -->
+    <main class="home-galleries">
+        <h1>Gallerier</h1>
+        <nav class="home-grid" aria-label="Gallerier">{cards}</nav>
+    </main>"""
+    return f"""
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>{title}</title>
+    {ICON_HEAD}
+    <link rel="stylesheet" href="style.css?v={ts}" />
+</head>
+<body class="theme-home" data-theme="dark">
+    {app_bar('home')}
+    <div id="drawer" class="drawer">
+        <h3>Portalmeny</h3>
+        <div class="drawer-links">
+            <a href="index.html">Hem</a>{drawer_links}
+        </div>
+    </div>
+    <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
 
-    {bottom_nav('home', 'val_suss.html')}
+    {main_content}
+
+    {bottom_nav('home', artist_url)}
     <script src="app.js?v={ts}"></script>
 </body>
 </html>
@@ -284,9 +309,12 @@ def hub_card(item):
     )
 
 
+def hub_order(items):
+    return sorted(items, key=lambda item: HUB_ORDER.index(item["cat"]) if item["cat"] in HUB_ORDER else len(HUB_ORDER))
+
+
 def artist_hub(filename, body_class, title, subtitle, portrait, artist_key, items, ts):
-    ordered = sorted(items, key=lambda item: HUB_ORDER.index(item["cat"]) if item["cat"] in HUB_ORDER else len(HUB_ORDER))
-    cards = "".join(hub_card(item) for item in ordered)
+    cards = "".join(hub_card(item) for item in hub_order(items))
     about_title, about_text = PRESENTATIONER[artist_key]
     html = f"""
 <!DOCTYPE html>
@@ -372,18 +400,19 @@ def bygg():
     lostrom_categories.sort(key=lambda item: sort_text(display_category(item["cat"])))
 
     with open("index.html", "w", encoding="utf-8") as home_file:
-        home_file.write(build_homepage(ts))
+        home_file.write(build_homepage(ts, anti_categories))
 
-    artist_hub(
-        "val_suss.html",
-        "theme-lostrom",
-        "Miniatyrer",
-        "Miniatyrer med tydligt fokus på dioraman, bord och utställning.",
-        "logo_suss.jpg",
-        "lostrom",
-        lostrom_categories,
-        ts,
-    )
+    if VISA_LOSTROM:
+        artist_hub(
+            "val_suss.html",
+            "theme-lostrom",
+            "Miniatyrer",
+            "Miniatyrer med tydligt fokus på dioraman, bord och utställning.",
+            "logo_suss.jpg",
+            "lostrom",
+            lostrom_categories,
+            ts,
+        )
     artist_hub(
         "val_anti.html",
         "theme-anti",
@@ -395,7 +424,7 @@ def bygg():
         ts,
     )
 
-    for item in anti_categories + lostrom_categories:
+    for item in anti_categories + (lostrom_categories if VISA_LOSTROM else []):
         images = data[item["folder"]][item["cat"]]
         is_anti = "Antiart" in item["folder"]
         theme_class = "theme-anti" if is_anti else "theme-lostrom"

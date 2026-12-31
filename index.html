@@ -5,13 +5,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <title>Miniatyrer och Antiart</title>
+    <title>Antiart</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d1117">
     <meta name="apple-mobile-web-app-title" content="The Art Vault">
-    <link rel="stylesheet" href="style.css?v=2530ef1a" />
+    <link rel="stylesheet" href="style.css?v=d9e6b8ee" />
 </head>
 <body class="theme-home" data-theme="dark">
     
@@ -20,7 +20,6 @@
         <div class="top-shell-controls">
             <nav class="top-nav" aria-label="Huvudnavigation">
                 <a class="btn accent" href="index.html">Hem</a>
-                <a class="btn " href="val_suss.html">Miniatyrer</a>
                 <a class="btn " href="val_anti.html">Antiart</a>
             </nav>
             <button class="theme-switch" type="button" data-theme-toggle aria-pressed="true" aria-label="Växla ljust och mörkt tema" onclick="toggleTheme()">
@@ -34,40 +33,26 @@
         <h3>Portalmeny</h3>
         <div class="drawer-links">
             <a href="index.html">Hem</a>
-            <a href="val_suss.html">Miniatyrer</a>
-            <a href="val_anti.html">Antiart</a>
+            <a href="antiart_tavlor_paintings.html">Paintings</a>
+            <a href="antiart_tavlor_miniart.html">Miniart</a>
+            <a href="antiart_tavlor_diverse.html">Diverse</a>
         </div>
     </div>
     <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
 
-    <section class="home-showcase">
-        <div class="home-stage">
-            <div class="home-stage-overlay">
-                <a class="home-portal-card card-lostrom" href="val_suss.html" aria-label="Öppna Loströms Miniatyrer">
-                    <img src="logo_suss.jpg" alt="Loströms Miniatyrer" decoding="async" />
-                    <div class="home-portal-copy">
-                        <h2>Loströms Miniatyrer</h2>
-                        <p>Miniatyrer och dioraman</p>
-                    </div>
-                </a>
-                <a class="home-portal-card card-anti" href="val_anti.html" aria-label="Öppna Antiart">
-                    <img src="antichrister.jpg" alt="Antiart" decoding="async" />
-                    <div class="home-portal-copy">
-                        <h2>Antiart</h2>
-                        <p>Måleri &amp; mixed media</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
+    <!-- DOLD TILLFÄLLIGT: Loströms Miniatyrer. Sätt VISA_LOSTROM = True i bygg_galleriet.py. -->
+    <main class="home-galleries">
+        <h1>Gallerier</h1>
+        <nav class="home-grid" aria-label="Gallerier"><a class="hub-card" href="antiart_tavlor_paintings.html"><img src="Antiart_tavlor/Mixed_Media/Be careful or else.jpg" alt="" decoding="async" /><span class="hub-card-title">Paintings</span></a><a class="hub-card" href="antiart_tavlor_miniart.html"><img src="Antiart_tavlor/Miniart/Im outta here.jpg" alt="" decoding="async" /><span class="hub-card-title">Miniart</span></a><a class="hub-card" href="antiart_tavlor_diverse.html"><img src="Antiart_tavlor/Diverse/Bang bang  (1).jpg" alt="" decoding="async" /><span class="hub-card-title">Diverse</span></a></nav>
+    </main>
 
     
     <nav class="bottom-nav">
         <a class="active" href="index.html">Hem</a>
-        <a class="" href="val_suss.html">Artister</a>
+        <a class="" href="val_anti.html">Gallerier</a>
         <button type="button" onclick="toggleDrawer()">Meny</button>
     </nav>
     
-    <script src="app.js?v=2530ef1a"></script>
+    <script src="app.js?v=d9e6b8ee"></script>
 </body>
 </html>
