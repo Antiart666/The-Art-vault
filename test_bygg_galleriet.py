@@ -76,6 +76,8 @@ class GalleryBuildTest(unittest.TestCase):
                 page_html = (root / page).read_text(encoding="utf-8")
                 self.assertIn('id="visitor-count"', page_html, page)
                 self.assertIn('href="gastbok.html"', page_html, page)
+                self.assertIn('<meta name="color-scheme" content="dark" />', page_html, page)
+                self.assertNotIn('data-theme-toggle', page_html, page)
             guestbook = (root / "gastbok.html").read_text(encoding="utf-8")
             for marker in ('id="guestbook-form"', 'id="guestbook-prev"',
                            'id="guestbook-next"', 'alt="Föregående sida"',

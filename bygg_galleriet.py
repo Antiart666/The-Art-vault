@@ -108,7 +108,7 @@ def redirect_page(filename, target, ts):
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
-<body class="theme-anti" data-theme="dark">
+<body class="theme-anti">
     <p>Sidan har flyttat till <a href="{target}">Paintings</a>.</p>
 {FOOTER_HTML}
     <script src="app.js?v={ts}"></script>
@@ -175,10 +175,6 @@ def app_bar(active_artist):
                 <a class="btn {anti_active}" href="val_anti.html">Antiart</a>
                 <a class="btn {guestbook_active}" href="gastbok.html">Gästbok</a>
             </nav>
-            <button class="theme-switch" type="button" data-theme-toggle aria-pressed="true" aria-label="Växla ljust och mörkt tema" onclick="toggleTheme()">
-                <span class="switch-track"><span class="switch-thumb"></span></span>
-                <span class="switch-label">Tema</span>
-            </button>
         </div>
     </header>
     """
@@ -285,7 +281,7 @@ def build_homepage(ts, anti_items):
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
-<body class="theme-home" data-theme="dark">
+<body class="theme-home">
     {app_bar('home')}
     <div id="drawer" class="drawer">
         <h3>Portalmeny</h3>
@@ -345,7 +341,7 @@ def artist_hub(filename, body_class, title, subtitle, portrait, artist_key, item
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
-<body class="{body_class}" data-theme="dark">
+<body class="{body_class}">
     {app_bar(artist_key)}
     {artist_drawer(items, '', title + ' arkiv')}
     <main class="hub">
@@ -382,7 +378,7 @@ def build_guestbook(ts):
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
-<body class="theme-anti" data-theme="dark">
+<body class="theme-anti">
     {app_bar('guestbook')}
     {artist_drawer([], '', 'Meny')}
     <main class="guestbook">
@@ -547,7 +543,7 @@ def bygg():
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
-<body class="{theme_class}" data-theme="dark">
+<body class="{theme_class}">
     {app_bar(artist_key)}
     {artist_drawer(artist_items, item['url'], artist_name + ' arkiv')}
     <main class="page">

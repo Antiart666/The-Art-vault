@@ -143,20 +143,6 @@ function initGuestbook() {
     loadPage(0);
 }
 
-function applyTheme(theme) {
-    document.body.setAttribute('data-theme', theme);
-    const toggles = document.querySelectorAll('[data-theme-toggle]');
-    toggles.forEach((btn) => {
-        btn.setAttribute('aria-pressed', String(theme === 'dark'));
-    });
-}
-
-// Ljust läge sparas medvetet inte: varje ny sidvisning börjar mörkt.
-function toggleTheme() {
-    const next = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-}
-
 function openLightbox(src, title, galleryArray) {
     images = galleryArray;
     const lb = document.getElementById('lightbox');
@@ -252,6 +238,3 @@ document.addEventListener('DOMContentLoaded', () => {
     initVisitorCount();
     initGuestbook();
 });
-
-// Även sidor som återställs med bakåtknappen ska vara mörka.
-window.addEventListener('pageshow', () => applyTheme('dark'));

@@ -195,21 +195,6 @@
     }
 }
 
-/* Ljust läge: endast tillfälligt via Tema-knappen. */
-body[data-theme="light"] {
-    color-scheme: light;
-    --bg: #f3efe6;
-    --surface: #faf7f0;
-    --surface-2: #fffdf8;
-    --text: #1f1c15;
-    --muted: #5f594c;
-    --line: rgba(130, 100, 20, 0.28);
-    --shadow: 0 12px 30px rgba(60, 45, 10, 0.14);
-    --bottom-nav-bg: rgba(250, 247, 240, 0.95);
-    --backdrop-bg: rgba(20, 16, 8, 0.4);
-    --accent: #7d5f0c;
-}
-
 * { box-sizing: border-box; }
 
 body {
@@ -312,26 +297,8 @@ img {
     font-weight: 700;
 }
 
-.theme-switch {
-    border: 1px solid rgba(212, 175, 55, 0.55);
-    background: rgba(13, 17, 23, 0.68);
-    color: #f0e6d2;
-    border-radius: 999px;
-    padding: 8px 14px 8px 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    font: inherit;
-    font-weight: 500;
-    backdrop-filter: blur(12px);
-    transition: all 0.2s ease;
-}
-
 .btn:hover,
-.btn:focus-visible,
-.theme-switch:hover,
-.theme-switch:focus-visible {
+.btn:focus-visible {
     background: rgba(48, 38, 18, 0.85);
     color: var(--gold-light);
     border-color: var(--gold-light);
@@ -343,35 +310,6 @@ img {
 .btn.accent:focus-visible {
     background: var(--gold-light);
     color: #14100a;
-}
-
-.switch-track {
-    width: 44px;
-    height: 24px;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.3);
-    display: inline-flex;
-    align-items: center;
-    padding: 3px;
-    transition: background 0.2s ease;
-}
-
-.switch-thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #ffffff;
-    transform: translateX(0);
-    transition: transform 0.25s ease;
-}
-
-body[data-theme="dark"] .switch-thumb {
-    transform: translateX(20px);
-}
-
-.switch-label {
-    font-size: 0.84rem;
-    font-weight: 700;
 }
 
 .page {
@@ -1233,9 +1171,6 @@ body:has(.hub) .top-shell {
         gap: 8px;
     }
 
-    .theme-switch {
-        margin-top: 2px;
-    }
 }
 
 /* ─── Mobil/surfplatta: sidomenyn blir en kompakt pill-rad överst ─── */
