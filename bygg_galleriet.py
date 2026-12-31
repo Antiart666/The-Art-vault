@@ -120,6 +120,7 @@ def redirect_page(filename, target, ts):
 
 
 def asset_version():
+    # Versionsparametern i sidmallarna ändras automatiskt när en asset ändras.
     digest = hashlib.sha1()
     for name in ("style.css", "app.js"):
         with open(name, "rb") as asset:

@@ -13,6 +13,31 @@ SCRIPT = Path(__file__).with_name("bygg_galleriet.py")
 
 
 class GalleryBuildTest(unittest.TestCase):
+    def test_stylesheet_cache_version_changes_with_css(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            shutil.copy(SCRIPT, root / SCRIPT.name)
+            (root / "style.css").write_text("before", encoding="utf-8")
+            (root / "app.js").write_text("", encoding="utf-8")
+
+            def build_versions():
+                subprocess.run(
+                    ["python", str(root / SCRIPT.name)], cwd=root, check=True,
+                    capture_output=True, text=True,
+                )
+                versions = []
+                for page in ("index.html", "val_anti.html"):
+                    html = (root / page).read_text(encoding="utf-8")
+                    match = re.search(r'href="style\.css\?v=([0-9a-f]+)"', html)
+                    self.assertIsNotNone(match, page)
+                    versions.append(match.group(1))
+                self.assertEqual(versions[0], versions[1])
+                return versions[0]
+
+            original = build_versions()
+            (root / "style.css").write_text("after", encoding="utf-8")
+            self.assertNotEqual(original, build_versions())
+
     def test_order_and_paintings_deduplication(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

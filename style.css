@@ -10,9 +10,9 @@
     --muted: #b9b2a3;
     --line: rgba(212, 175, 55, 0.2);
     --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-    --gallery-gold-glow: 0 0 24px rgba(212, 175, 55, 0.3);
-    --gallery-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), var(--gallery-gold-glow);
-    --gallery-hover-shadow: 0 0 0 1px var(--gold), 0 22px 42px rgba(0, 0, 0, 0.55), var(--gallery-gold-glow);
+    --gallery-gold-glow: 0 0 24px rgba(212, 175, 55, 0.55);
+    --gallery-shadow: 0 0 0 1px rgba(212, 175, 55, 0.6), 0 14px 30px rgba(0, 0, 0, 0.4), var(--gallery-gold-glow);
+    --gallery-hover-shadow: 0 0 0 2px var(--gold), 0 22px 42px rgba(0, 0, 0, 0.55), 0 0 36px rgba(212, 175, 55, 0.85);
     --radius-xl: 28px;
     --radius-md: 14px;
     --bottom-nav-bg: rgba(13, 17, 23, 0.94);
@@ -783,6 +783,10 @@ body:not(.hub-anti):has(.hub) .top-shell {
     margin-top: 18px;
 }
 
+.hub-anti .hub-grid {
+    padding: 24px;
+}
+
 .hub-card {
     display: flex;
     flex-direction: column;
@@ -934,7 +938,7 @@ body:not(.hub-anti):has(.hub) .top-shell {
 :is(.theme-home, .hub-anti) .drawer-links a,
 :is(.theme-home, .hub-anti) .bottom-nav a,
 :is(.theme-home, .hub-anti) .bottom-nav button,
-:is(.theme-home, .hub-anti) .hub-card,
+.theme-home .hub-card,
 .theme-home .home-portal-card {
     box-shadow: var(--gallery-shadow);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -948,10 +952,23 @@ body:not(.hub-anti):has(.hub) .top-shell {
 :is(.theme-home, .hub-anti) .bottom-nav a:focus-visible,
 :is(.theme-home, .hub-anti) .bottom-nav button:hover,
 :is(.theme-home, .hub-anti) .bottom-nav button:focus-visible,
-:is(.theme-home, .hub-anti) .hub-card:hover,
-:is(.theme-home, .hub-anti) .hub-card:focus-visible,
+.theme-home .hub-card:hover,
+.theme-home .hub-card:focus-visible,
 .theme-home .home-portal-card:hover,
 .theme-home .home-portal-card:focus-visible {
+    box-shadow: var(--gallery-hover-shadow);
+}
+
+.hub-anti .hub-grid .hub-card {
+    box-shadow: var(--gallery-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hub-anti .hub-grid .hub-card:hover,
+.hub-anti .hub-grid .hub-card:focus-visible,
+.hub-anti .hub-grid .hub-card:active {
+    transform: translateY(-5px);
+    border-color: var(--gold);
     box-shadow: var(--gallery-hover-shadow);
 }
 
@@ -1209,7 +1226,8 @@ body:not(.hub-anti):has(.hub) .top-shell {
     :is(.theme-home, .hub-anti) .drawer-links a,
     :is(.theme-home, .hub-anti) .bottom-nav a,
     :is(.theme-home, .hub-anti) .bottom-nav button,
-    :is(.theme-home, .hub-anti) .hub-card,
+    .theme-home .hub-card,
+    .hub-anti .hub-grid .hub-card,
     .theme-home .home-portal-card {
         transition: none;
     }
