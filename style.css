@@ -752,7 +752,7 @@ body:has(.hub) .top-shell {
 }
 
 .home-galleries {
-    width: min(900px, 100%);
+    width: min(960px, 100%);
     margin: 0 auto;
     padding: 0 14px 40px;
     text-align: center;
@@ -764,15 +764,25 @@ body:has(.hub) .top-shell {
 }
 
 .home-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     justify-content: center;
-    gap: 18px;
+    gap: 24px;
     text-align: left;
 }
 
-.home-grid .hub-card {
-    width: 260px;
+.home-grid .hub-card img {
+    height: 220px;
+    max-height: 220px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    padding: 12px;
+}
+
+@media (max-width: 700px) {
+    .home-grid {
+        grid-template-columns: minmax(0, 320px);
+    }
 }
 
 @media (max-width: 520px) {
@@ -783,14 +793,6 @@ body:has(.hub) .top-shell {
     .theme-home:has(.home-galleries) .top-shell-controls {
         align-items: center;
         justify-content: center;
-    }
-
-    .home-grid {
-        gap: 12px;
-    }
-
-    .home-grid .hub-card {
-        width: calc(50% - 6px);
     }
 }
 
