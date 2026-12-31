@@ -1,6 +1,5 @@
 import hashlib
 import os
-import urllib.parse
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -33,16 +32,9 @@ PAINTINGS_FOLDERS = ["Mixed_Media", "Original", "Paintings"]
 
 
 def merge_paintings(categories):
-    seen = set()
     paintings = []
     for folder in PAINTINGS_FOLDERS:
-        for img in categories.pop(folder, []):
-            # Samma fil kan ligga i flera mappar; visa den bara en gång.
-            with open(urllib.parse.unquote(img["src"]), "rb") as image_file:
-                digest = hashlib.sha1(image_file.read()).hexdigest()
-            if digest not in seen:
-                seen.add(digest)
-                paintings.append(img)
+        paintings.extend(categories.pop(folder, []))
     if paintings:
         categories["Paintings"] = sorted(paintings, key=lambda img: sort_text(img["title"]))
 
