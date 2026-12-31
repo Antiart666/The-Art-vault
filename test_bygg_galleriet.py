@@ -79,6 +79,10 @@ class GalleryBuildTest(unittest.TestCase):
                 self.assertIn('<meta name="color-scheme" content="dark" />', page_html, page)
                 self.assertNotIn('data-theme-toggle', page_html, page)
             guestbook = (root / "gastbok.html").read_text(encoding="utf-8")
+            anti_hub = (root / "val_anti.html").read_text(encoding="utf-8")
+            self.assertIn('<body class="theme-anti hub-anti">', anti_hub)
+            self.assertNotIn("hub-anti", (root / "antiart_tavlor_paintings.html").read_text(encoding="utf-8"))
+            self.assertNotIn("hub-anti", (root / "val_suss.html").read_text(encoding="utf-8"))
             for marker in ('id="guestbook-form"', 'id="guestbook-prev"',
                            'id="guestbook-next"', 'alt="Föregående sida"',
                            'alt="Nästa sida"'):

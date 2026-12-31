@@ -486,7 +486,7 @@ def bygg():
         )
     artist_hub(
         "val_anti.html",
-        "theme-anti",
+        "theme-anti hub-anti",
         "Antiart",
         "Måleri, mixed media och miniart i flera kategorier.",
         "antichrister.jpg",

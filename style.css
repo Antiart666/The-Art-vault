@@ -11,6 +11,7 @@
     --line: rgba(212, 175, 55, 0.2);
     --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
     --gallery-gold-glow: 0 0 24px rgba(212, 175, 55, 0.3);
+    --gallery-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), var(--gallery-gold-glow);
     --gallery-hover-shadow: 0 0 0 1px var(--gold), 0 22px 42px rgba(0, 0, 0, 0.55), var(--gallery-gold-glow);
     --radius-xl: 28px;
     --radius-md: 14px;
@@ -473,7 +474,7 @@ img {
     cursor: pointer;
     content-visibility: auto;
     contain-intrinsic-size: auto 340px;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--gallery-shadow);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -733,7 +734,7 @@ img {
 
 /* ─── Landningssidor: gallerikort först, porträtt vid sidan ─── */
 /* Mindre banner så att gallerikorten syns utan att man behöver skrolla. */
-body:has(.hub) .top-shell {
+body:not(.hub-anti):has(.hub) .top-shell {
     max-width: 600px;
     margin-bottom: 24px;
 }
@@ -758,6 +759,11 @@ body:has(.hub) .top-shell {
 
 .hub h1 {
     font-size: clamp(1.6rem, 4.4vw, 2.3rem);
+}
+
+.hub-anti .hub h1 {
+    margin: 0 0 20px;
+    line-height: normal;
 }
 
 .hub h2 {
@@ -912,52 +918,53 @@ body:has(.hub) .top-shell {
 }
 
 /* ─── Startsida: centrerade gallerikort ─── */
-.theme-home .top-shell {
+:is(.theme-home, .theme-anti) .top-shell {
     overflow: visible;
 }
 
-.theme-home .top-shell-image {
+:is(.theme-home, .theme-anti) .top-shell-image {
     border-radius: inherit;
 }
 
-.theme-home .top-shell-controls {
+:is(.theme-home, .theme-anti) .top-shell-controls {
     padding: 24px;
 }
 
-.theme-home .top-nav .btn,
-.theme-home .drawer-links a,
-.theme-home .bottom-nav a,
-.theme-home .bottom-nav button,
-.theme-home .hub-card,
+:is(.theme-home, .theme-anti) .top-nav .btn,
+:is(.theme-home, .hub-anti) .drawer-links a,
+:is(.theme-home, .hub-anti) .bottom-nav a,
+:is(.theme-home, .hub-anti) .bottom-nav button,
+:is(.theme-home, .hub-anti) .hub-card,
 .theme-home .home-portal-card {
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), var(--gallery-gold-glow);
+    box-shadow: var(--gallery-shadow);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.theme-home .top-nav .btn:hover,
-.theme-home .top-nav .btn:focus-visible,
-.theme-home .drawer-links a:hover,
-.theme-home .drawer-links a:focus-visible,
-.theme-home .bottom-nav a:hover,
-.theme-home .bottom-nav a:focus-visible,
-.theme-home .bottom-nav button:hover,
-.theme-home .bottom-nav button:focus-visible,
-.theme-home .hub-card:hover,
-.theme-home .hub-card:focus-visible,
+:is(.theme-home, .theme-anti) .top-nav .btn:hover,
+:is(.theme-home, .theme-anti) .top-nav .btn:focus-visible,
+:is(.theme-home, .hub-anti) .drawer-links a:hover,
+:is(.theme-home, .hub-anti) .drawer-links a:focus-visible,
+:is(.theme-home, .hub-anti) .bottom-nav a:hover,
+:is(.theme-home, .hub-anti) .bottom-nav a:focus-visible,
+:is(.theme-home, .hub-anti) .bottom-nav button:hover,
+:is(.theme-home, .hub-anti) .bottom-nav button:focus-visible,
+:is(.theme-home, .hub-anti) .hub-card:hover,
+:is(.theme-home, .hub-anti) .hub-card:focus-visible,
 .theme-home .home-portal-card:hover,
 .theme-home .home-portal-card:focus-visible {
     box-shadow: var(--gallery-hover-shadow);
 }
 
-.theme-home .drawer {
+:is(.theme-home, .hub-anti) .drawer {
     padding: 24px;
 }
 
-.theme-home .drawer-links {
+:is(.theme-home, .hub-anti) .drawer-links {
     gap: 16px;
 }
 
-.theme-home:has(.home-galleries) .top-shell-controls {
+.theme-home:has(.home-galleries) .top-shell-controls,
+.theme-anti .top-shell-controls {
     right: 0;
     justify-content: center;
 }
@@ -997,16 +1004,18 @@ body:has(.hub) .top-shell {
 }
 
 @media (max-width: 520px) {
-    .theme-home:has(.home-galleries) .top-nav {
+    .theme-home:has(.home-galleries) .top-nav,
+    .theme-anti .top-nav {
         justify-content: center;
     }
 
-    .theme-home:has(.home-galleries) .top-shell-controls {
+    .theme-home:has(.home-galleries) .top-shell-controls,
+    .theme-anti .top-shell-controls {
         align-items: center;
         justify-content: center;
     }
 
-    .theme-home .top-shell-controls {
+    :is(.theme-home, .theme-anti) .top-shell-controls {
         padding: 16px 24px 24px;
     }
 }
@@ -1196,11 +1205,11 @@ body:has(.hub) .top-shell {
         animation: none;
     }
 
-    .theme-home .top-nav .btn,
-    .theme-home .drawer-links a,
-    .theme-home .bottom-nav a,
-    .theme-home .bottom-nav button,
-    .theme-home .hub-card,
+    :is(.theme-home, .theme-anti) .top-nav .btn,
+    :is(.theme-home, .hub-anti) .drawer-links a,
+    :is(.theme-home, .hub-anti) .bottom-nav a,
+    :is(.theme-home, .hub-anti) .bottom-nav button,
+    :is(.theme-home, .hub-anti) .hub-card,
     .theme-home .home-portal-card {
         transition: none;
     }
