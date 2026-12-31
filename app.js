@@ -32,7 +32,13 @@ function openLightbox(src, title, galleryArray) {
     currentIdx = images.findIndex((img) => img.src === src);
     lbImg.src = src;
     lbCap.innerText = title;
+    updateCounter();
     lb.style.display = 'flex';
+}
+
+function updateCounter() {
+    const counter = document.getElementById('lb-counter');
+    if (counter) counter.innerText = `${currentIdx + 1} / ${images.length}`;
 }
 
 function closeLightbox() {
@@ -47,6 +53,37 @@ function changeImg(dir) {
     if (currentIdx >= images.length) currentIdx = 0;
     document.getElementById('lb-img').src = images[currentIdx].src;
     document.getElementById('lb-caption').innerText = images[currentIdx].title;
+    updateCounter();
+}
+
+function initSwipe() {
+    const lb = document.getElementById('lightbox');
+    if (!lb) return;
+    let start = null;
+
+    lb.addEventListener('touchstart', (e) => {
+        // Nypzoom och panorering i inzoomat läge ska inte byta bild.
+        const zoomed = window.visualViewport && window.visualViewport.scale > 1.01;
+        start = e.touches.length === 1 && !zoomed
+            ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+            : null;
+    }, { passive: true });
+
+    lb.addEventListener('touchend', (e) => {
+        if (!start) return;
+        const dx = e.changedTouches[0].clientX - start.x;
+        const dy = e.changedTouches[0].clientY - start.y;
+        start = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) changeImg(dx < 0 ? 1 : -1);
+    });
+
+    lb.addEventListener('touchcancel', () => { start = null; });
+}
+
+function showActivePill() {
+    const menu = document.querySelector('.desktop-sidebar .drawer-links');
+    const active = menu && menu.querySelector('a.active');
+    if (active) menu.scrollLeft = active.offsetLeft - (menu.clientWidth - active.offsetWidth) / 2;
 }
 
 function toggleDrawer(force) {
@@ -69,4 +106,6 @@ document.addEventListener('keydown', (e) => {
 
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    initSwipe();
+    showActivePill();
 });

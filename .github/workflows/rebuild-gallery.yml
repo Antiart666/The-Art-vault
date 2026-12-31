@@ -1,0 +1,49 @@
+name: Bygg om galleriet
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Antiart_tavlor/**'
+      - 'Loströms_miniatyrer/**'
+      - 'Utställning_Wadköping/**'
+      - 'bygg_galleriet.py'
+      # Påverkar cache-versionen i de genererade sidorna.
+      - 'style.css'
+      - 'app.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-gallery
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Bygg och pusha ändrade HTML-filer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Bygg om från senaste main ifall någon annan hinner pusha före oss.
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git reset --hard origin/main
+            python bygg_galleriet.py
+            git add -- '*.html'
+            if git diff --cached --quiet; then
+              echo "Inga HTML-filer har ändrats."
+              exit 0
+            fi
+            git commit -m "chore: rebuild gallery [skip ci]"
+            git push origin HEAD:main && exit 0
+          done
+          exit 1
