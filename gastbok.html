@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Gästbok – The Art Vault</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="apple-mobile-web-app-title" content="The Art Vault">
+    <link rel="stylesheet" href="style.css?v=a8a6d52a" />
+</head>
+<body class="theme-anti" data-theme="dark">
+
+    <header class="top-shell">
+        <img src="logga med bild.png" alt="Logga" class="top-shell-image" decoding="async" />
+        <div class="top-shell-controls">
+            <nav class="top-nav" aria-label="Huvudnavigation">
+                <a class="btn " href="index.html">Hem</a>
+                <a class="btn " href="val_anti.html">Antiart</a>
+                <a class="btn accent" href="gastbok.html">Gästbok</a>
+            </nav>
+            <button class="theme-switch" type="button" data-theme-toggle aria-pressed="true" aria-label="Växla ljust och mörkt tema" onclick="toggleTheme()">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+                <span class="switch-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+
+    <div id="drawer" class="drawer">
+        <h3>Meny</h3>
+        <div class="drawer-links"></div>
+        <div class="drawer-links" style="margin-top:10px;">
+            <a href="index.html">Hem</a>
+            <a href="val_anti.html">Antiart nav</a>
+            <a href="gastbok.html">Gästbok</a>
+        </div>
+    </div>
+    <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+
+    <main class="guestbook">
+        <header class="guestbook-heading">
+            <h1>Gästbok</h1>
+            <p>Välkommen att lämna en hälsning.</p>
+        </header>
+        <section class="guestbook-page" aria-label="Hälsningar">
+            <div class="guestbook-page-content">
+                <p id="guestbook-status" role="status">Laddar hälsningar…</p>
+                <div id="guestbook-entries"></div>
+                <nav class="guestbook-pagination" aria-label="Gästbokens sidor">
+                    <button id="guestbook-prev" type="button" disabled><img class="arrow-logo" src="logga gild.png" alt="Föregående sida" /><span aria-hidden="true">Föregående sida</span></button>
+                    <span id="guestbook-page-number">Sida 1</span>
+                    <button id="guestbook-next" type="button" disabled><span aria-hidden="true">Nästa sida</span><img class="arrow-logo" src="logga gild.png" alt="Nästa sida" /></button>
+                </nav>
+            </div>
+        </section>
+        <section class="guestbook-write">
+            <h2>Skriv en hälsning</h2>
+            <p>Hälsningen och namnet visas offentligt. Skriv inga känsliga uppgifter.</p>
+            <form id="guestbook-form">
+                <label for="guestbook-name">Namn</label>
+                <input id="guestbook-name" name="name" type="text" maxlength="80" required />
+                <label for="guestbook-message">Hälsning</label>
+                <textarea id="guestbook-message" name="message" rows="5" maxlength="1000" required></textarea>
+                <button class="btn" type="submit" disabled>Skicka hälsning</button>
+            </form>
+            <p id="guestbook-form-status" role="status" aria-live="polite"></p>
+            <noscript>JavaScript krävs för att läsa och skriva hälsningar.</noscript>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a class="" href="index.html">Hem</a>
+        <a class="" href="val_anti.html">Gallerier</a>
+        <button type="button" onclick="toggleDrawer()">Meny</button>
+    </nav>
+
+
+    <footer class="site-footer">
+        <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
+    </footer>
+
+    <script src="app.js?v=a8a6d52a"></script>
+</body>
+</html>

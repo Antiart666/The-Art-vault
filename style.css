@@ -21,6 +21,180 @@
     --serif: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
+.site-footer {
+    padding: 28px 16px 36px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+}
+
+.guestbook {
+    width: min(820px, 100%);
+    margin: 0 auto;
+    padding: 0 16px 32px;
+}
+
+.guestbook-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.guestbook-heading h1 {
+    color: var(--accent);
+    font-size: clamp(2rem, 6vw, 3rem);
+    margin: 0;
+}
+
+.guestbook-heading p,
+.guestbook-write > p {
+    color: var(--muted);
+}
+
+.guestbook-page,
+.guestbook-write {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    box-shadow: var(--shadow);
+    padding: clamp(20px, 5vw, 48px);
+}
+
+.guestbook-page {
+    overflow: hidden;
+    min-height: 280px;
+    box-shadow: inset 6px 0 0 rgba(212, 175, 55, 0.1), var(--shadow);
+}
+
+.guestbook-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("logga gild.png") center / min(45%, 230px) auto no-repeat;
+    opacity: 0.07;
+    pointer-events: none;
+}
+
+.guestbook-page-content {
+    position: relative;
+}
+
+.guestbook-entry {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.guestbook-entry h3 {
+    display: inline;
+    color: var(--accent);
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+.guestbook-entry time {
+    margin-left: 12px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.guestbook-entry p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+    margin: 10px 0 0;
+}
+
+.guestbook-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.guestbook-pagination button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 48px;
+    border: 0;
+    padding: 4px;
+    color: var(--accent);
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+.guestbook-pagination button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.guestbook-pagination .arrow-logo {
+    width: 28px;
+    height: 42px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+#guestbook-prev .arrow-logo { transform: scaleX(-1); }
+.guestbook-pagination button:not(:disabled):hover .arrow-logo,
+.guestbook-pagination button:not(:disabled):focus-visible .arrow-logo { transform: scale(1.1); }
+#guestbook-prev:not(:disabled):hover .arrow-logo,
+#guestbook-prev:not(:disabled):focus-visible .arrow-logo { transform: scaleX(-1) scale(1.1); }
+
+.guestbook-write {
+    margin-top: 24px;
+}
+
+.guestbook-write h2 {
+    color: var(--accent);
+    margin-top: 0;
+}
+
+.guestbook-write form {
+    display: grid;
+    gap: 10px;
+}
+
+.guestbook-write input,
+.guestbook-write textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--surface);
+    font: inherit;
+}
+
+.guestbook-write textarea { resize: vertical; }
+.guestbook-write form .btn { justify-self: start; margin-top: 8px; }
+.guestbook-write form .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 768px) {
+    .guestbook-pagination .arrow-logo {
+        width: 24px;
+        height: 36px;
+    }
+
+    .guestbook-pagination button,
+    .guestbook-pagination button span {
+        min-width: 0;
+    }
+
+    .guestbook-pagination button span {
+        text-align: start;
+    }
+
+    #guestbook-page-number {
+        white-space: nowrap;
+    }
+}
+
 /* Ljust läge: endast tillfälligt via Tema-knappen. */
 body[data-theme="light"] {
     color-scheme: light;

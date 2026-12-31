@@ -70,6 +70,18 @@ class GalleryBuildTest(unittest.TestCase):
                 capture_output=True, text=True,
             )
 
+            for page in ("index.html", "val_anti.html", "val_suss.html",
+                         "antiart_tavlor_paintings.html", "miniatyrer_bord.html",
+                         "gastbok.html"):
+                page_html = (root / page).read_text(encoding="utf-8")
+                self.assertIn('id="visitor-count"', page_html, page)
+                self.assertIn('href="gastbok.html"', page_html, page)
+            guestbook = (root / "gastbok.html").read_text(encoding="utf-8")
+            for marker in ('id="guestbook-form"', 'id="guestbook-prev"',
+                           'id="guestbook-next"', 'alt="Föregående sida"',
+                           'alt="Nästa sida"'):
+                self.assertIn(marker, guestbook)
+
             def gallery(filename):
                 html = (root / filename).read_text(encoding="utf-8")
                 match = re.search(r"const currentGallery = (.*?);</script>", html)

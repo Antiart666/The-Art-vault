@@ -110,6 +110,8 @@ def redirect_page(filename, target, ts):
 </head>
 <body class="theme-anti" data-theme="dark">
     <p>Sidan har flyttat till <a href="{target}">Paintings</a>.</p>
+{FOOTER_HTML}
+    <script src="app.js?v={ts}"></script>
 </body>
 </html>
 """
@@ -148,10 +150,17 @@ LIGHTBOX_HTML = f"""
 </div>
 """
 
+FOOTER_HTML = """
+    <footer class="site-footer">
+        <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
+    </footer>
+"""
+
 
 def app_bar(active_artist):
     hem_active = "accent" if active_artist == "home" else ""
     anti_active = "accent" if active_artist == "anti" else ""
+    guestbook_active = "accent" if active_artist == "guestbook" else ""
     lostrom_active = "accent" if active_artist == "lostrom" else ""
     lostrom_link = (
         f'\n                <a class="btn {lostrom_active}" href="val_suss.html">Miniatyrer</a>'
@@ -164,6 +173,7 @@ def app_bar(active_artist):
             <nav class="top-nav" aria-label="Huvudnavigation">
                 <a class="btn {hem_active}" href="index.html">Hem</a>{lostrom_link}
                 <a class="btn {anti_active}" href="val_anti.html">Antiart</a>
+                <a class="btn {guestbook_active}" href="gastbok.html">Gästbok</a>
             </nav>
             <button class="theme-switch" type="button" data-theme-toggle aria-pressed="true" aria-label="Växla ljust och mörkt tema" onclick="toggleTheme()">
                 <span class="switch-track"><span class="switch-thumb"></span></span>
@@ -207,6 +217,7 @@ def artist_drawer(items, current_url, title):
         <div class="drawer-links" style="margin-top:10px;">
             <a href="index.html">Hem</a>{lostrom_link}
             <a href="val_anti.html">Antiart nav</a>
+            <a href="gastbok.html">Gästbok</a>
         </div>
     </div>
     <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
@@ -280,6 +291,7 @@ def build_homepage(ts, anti_items):
         <h3>Portalmeny</h3>
         <div class="drawer-links">
             <a href="index.html">Hem</a>{drawer_links}
+            <a href="gastbok.html">Gästbok</a>
         </div>
     </div>
     <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
@@ -287,6 +299,7 @@ def build_homepage(ts, anti_items):
     {main_content}
 
     {bottom_nav('home', artist_url)}
+{FOOTER_HTML}
     <script src="app.js?v={ts}"></script>
 </body>
 </html>
@@ -349,12 +362,66 @@ def artist_hub(filename, body_class, title, subtitle, portrait, artist_key, item
         </aside>
     </main>
     {bottom_nav('artist', filename)}
+{FOOTER_HTML}
     <script src="app.js?v={ts}"></script>
 </body>
 </html>
 """
     with open(filename, "w", encoding="utf-8") as out:
         out.write(html)
+
+
+def build_guestbook(ts):
+    page = f"""<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Gästbok – The Art Vault</title>
+    {ICON_HEAD}
+    <link rel="stylesheet" href="style.css?v={ts}" />
+</head>
+<body class="theme-anti" data-theme="dark">
+    {app_bar('guestbook')}
+    {artist_drawer([], '', 'Meny')}
+    <main class="guestbook">
+        <header class="guestbook-heading">
+            <h1>Gästbok</h1>
+            <p>Välkommen att lämna en hälsning.</p>
+        </header>
+        <section class="guestbook-page" aria-label="Hälsningar">
+            <div class="guestbook-page-content">
+                <p id="guestbook-status" role="status">Laddar hälsningar…</p>
+                <div id="guestbook-entries"></div>
+                <nav class="guestbook-pagination" aria-label="Gästbokens sidor">
+                    <button id="guestbook-prev" type="button" disabled>{arrow_logo("Föregående sida")}<span aria-hidden="true">Föregående sida</span></button>
+                    <span id="guestbook-page-number">Sida 1</span>
+                    <button id="guestbook-next" type="button" disabled><span aria-hidden="true">Nästa sida</span>{arrow_logo("Nästa sida")}</button>
+                </nav>
+            </div>
+        </section>
+        <section class="guestbook-write">
+            <h2>Skriv en hälsning</h2>
+            <p>Hälsningen och namnet visas offentligt. Skriv inga känsliga uppgifter.</p>
+            <form id="guestbook-form">
+                <label for="guestbook-name">Namn</label>
+                <input id="guestbook-name" name="name" type="text" maxlength="80" required />
+                <label for="guestbook-message">Hälsning</label>
+                <textarea id="guestbook-message" name="message" rows="5" maxlength="1000" required></textarea>
+                <button class="btn" type="submit" disabled>Skicka hälsning</button>
+            </form>
+            <p id="guestbook-form-status" role="status" aria-live="polite"></p>
+            <noscript>JavaScript krävs för att läsa och skriva hälsningar.</noscript>
+        </section>
+    </main>
+    {bottom_nav('', 'val_anti.html')}
+{FOOTER_HTML}
+    <script src="app.js?v={ts}"></script>
+</body>
+</html>
+"""
+    return "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
 
 
 def bygg():
@@ -406,6 +473,9 @@ def bygg():
 
     with open("index.html", "w", encoding="utf-8") as home_file:
         home_file.write(build_homepage(ts, anti_categories))
+
+    with open("gastbok.html", "w", encoding="utf-8") as guestbook_file:
+        guestbook_file.write(build_guestbook(ts))
 
     if VISA_LOSTROM:
         artist_hub(
@@ -488,6 +558,7 @@ def bygg():
     </main>
     {bottom_nav('artist', artist_hub_url)}
     {LIGHTBOX_HTML}
+{FOOTER_HTML}
     <script src="app.js?v={ts}"></script>
     <script>const currentGallery = {lightbox_json};</script>
 </body>

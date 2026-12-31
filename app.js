@@ -2,6 +2,147 @@
 let currentIdx = 0;
 let images = [];
 
+// Se GASTBOK_INSTALLATION.md. Använd endast projektets publika nyckel, aldrig en secret/service_role-nyckel.
+const SUPABASE_URL = '';
+const SUPABASE_PUBLISHABLE_KEY = '';
+const GUESTBOOK_PAGE_SIZE = 6;
+
+function serviceConfigured() {
+    return Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
+}
+
+async function serviceCall(functionName, body) {
+    const response = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/rpc/${functionName}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+        },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new Error(`Tjänsten svarade med ${response.status}`);
+    return response.json();
+}
+
+async function initVisitorCount() {
+    const counter = document.getElementById('visitor-count');
+    if (!counter || !serviceConfigured()) return;
+    try {
+        let visitor = localStorage.getItem('art-vault-visitor');
+        if (!visitor) {
+            visitor = crypto.randomUUID();
+            localStorage.setItem('art-vault-visitor', visitor);
+        }
+        const count = await serviceCall('art_vault_visit', { visitor_id: visitor });
+        if (!Number.isSafeInteger(count) || count < 0) throw new Error('Ogiltigt antal besökare');
+        counter.textContent = `Unika besökare: ${count.toLocaleString('sv-SE')}`;
+    } catch (error) {
+        console.error('Besöksräknaren kunde inte laddas:', error);
+        counter.textContent = 'Besöksräknaren är inte tillgänglig.';
+    }
+}
+
+function initGuestbook() {
+    const form = document.getElementById('guestbook-form');
+    if (!form) return;
+    const entries = document.getElementById('guestbook-entries');
+    const status = document.getElementById('guestbook-status');
+    const formStatus = document.getElementById('guestbook-form-status');
+    const previous = document.getElementById('guestbook-prev');
+    const next = document.getElementById('guestbook-next');
+    const pageNumber = document.getElementById('guestbook-page-number');
+    const submit = form.querySelector('button[type="submit"]');
+    let page = 0;
+    let hasMore = false;
+    let loading = false;
+    let sending = false;
+
+    if (!serviceConfigured()) {
+        status.textContent = 'Gästboken är inte aktiverad ännu.';
+        formStatus.textContent = 'Det går inte att skicka hälsningar innan tjänsten har konfigurerats.';
+        submit.disabled = true;
+        return;
+    }
+
+    async function loadPage(target) {
+        if (loading) return;
+        loading = true;
+        previous.disabled = true;
+        next.disabled = true;
+        submit.disabled = true;
+        status.textContent = 'Laddar hälsningar…';
+        try {
+            const result = await serviceCall('art_vault_messages', { page_number: target });
+            if (!Array.isArray(result) || result.length > GUESTBOOK_PAGE_SIZE + 1 ||
+                result.some(item => typeof item.name !== 'string' || typeof item.message !== 'string' ||
+                    !Number.isFinite(Date.parse(item.created_at)))) {
+                throw new Error('Ogiltigt svar från gästboken');
+            }
+            const visible = result.slice(0, GUESTBOOK_PAGE_SIZE);
+            const fragment = document.createDocumentFragment();
+            for (const item of visible) {
+                const article = document.createElement('article');
+                article.className = 'guestbook-entry';
+                const heading = document.createElement('h3');
+                heading.textContent = item.name;
+                const date = document.createElement('time');
+                date.dateTime = item.created_at;
+                date.textContent = new Date(item.created_at).toLocaleDateString('sv-SE');
+                const message = document.createElement('p');
+                message.textContent = item.message;
+                article.append(heading, date, message);
+                fragment.append(article);
+            }
+            entries.replaceChildren(fragment);
+            page = target;
+            hasMore = result.length > GUESTBOOK_PAGE_SIZE;
+            pageNumber.textContent = `Sida ${page + 1}`;
+            status.textContent = visible.length ? '' : 'Inga hälsningar ännu. Bli den första att skriva!';
+        } catch (error) {
+            console.error('Gästboken kunde inte laddas:', error);
+            status.textContent = 'Hälsningarna kunde inte laddas. Ladda om sidan och försök igen.';
+        } finally {
+            loading = false;
+            previous.disabled = sending || page === 0;
+            next.disabled = sending || !hasMore;
+            submit.disabled = sending;
+        }
+    }
+
+    previous.addEventListener('click', () => loadPage(page - 1));
+    next.addEventListener('click', () => loadPage(page + 1));
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const name = form.elements.namedItem('name').value.trim();
+        const message = form.elements.namedItem('message').value.trim();
+        if (!name || !message) {
+            formStatus.textContent = 'Ange både namn och hälsning.';
+            return;
+        }
+        submit.disabled = true;
+        sending = true;
+        previous.disabled = true;
+        next.disabled = true;
+        formStatus.textContent = 'Skickar hälsningen…';
+        try {
+            await serviceCall('art_vault_add_message', { author_name: name, greeting: message });
+            form.reset();
+            formStatus.textContent = 'Tack för din hälsning!';
+            await loadPage(0);
+        } catch (error) {
+            console.error('Hälsningen kunde inte skickas:', error);
+            formStatus.textContent = 'Hälsningen kunde inte skickas. Försök igen.';
+        } finally {
+            sending = false;
+            submit.disabled = false;
+            previous.disabled = page === 0;
+            next.disabled = !hasMore;
+        }
+    });
+    loadPage(0);
+}
+
 function applyTheme(theme) {
     document.body.setAttribute('data-theme', theme);
     const toggles = document.querySelectorAll('[data-theme-toggle]');
@@ -108,6 +249,8 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
     initSwipe();
     showActivePill();
+    initVisitorCount();
+    initGuestbook();
 });
 
 // Även sidor som återställs med bakåtknappen ska vara mörka.

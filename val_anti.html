@@ -11,7 +11,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d1117">
     <meta name="apple-mobile-web-app-title" content="The Art Vault">
-    <link rel="stylesheet" href="style.css?v=a2ba81c1" />
+    <link rel="stylesheet" href="style.css?v=a8a6d52a" />
 </head>
 <body class="theme-anti" data-theme="dark">
     
@@ -21,6 +21,7 @@
             <nav class="top-nav" aria-label="Huvudnavigation">
                 <a class="btn " href="index.html">Hem</a>
                 <a class="btn accent" href="val_anti.html">Antiart</a>
+                <a class="btn " href="gastbok.html">Gästbok</a>
             </nav>
             <button class="theme-switch" type="button" data-theme-toggle aria-pressed="true" aria-label="Växla ljust och mörkt tema" onclick="toggleTheme()">
                 <span class="switch-track"><span class="switch-thumb"></span></span>
@@ -36,6 +37,7 @@
         <div class="drawer-links" style="margin-top:10px;">
             <a href="index.html">Hem</a>
             <a href="val_anti.html">Antiart nav</a>
+            <a href="gastbok.html">Gästbok</a>
         </div>
     </div>
     <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
@@ -60,6 +62,11 @@
         <button type="button" onclick="toggleDrawer()">Meny</button>
     </nav>
     
-    <script src="app.js?v=a2ba81c1"></script>
+
+    <footer class="site-footer">
+        <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
+    </footer>
+
+    <script src="app.js?v=a8a6d52a"></script>
 </body>
 </html>
