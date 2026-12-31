@@ -64,6 +64,13 @@ def merge_paintings(categories):
         categories["Paintings"] = unique
 
 
+ICON_HEAD = """<link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="apple-mobile-web-app-title" content="The Art Vault">"""
+
+
 def redirect_page(filename, target, ts):
     # Gamla länkar och bokmärken ska fortsätta fungera.
     html = f"""<!DOCTYPE html>
@@ -73,6 +80,7 @@ def redirect_page(filename, target, ts):
     <meta name="color-scheme" content="dark" />
     <meta http-equiv="refresh" content="0; url={target}" />
     <title>Sidan har flyttat</title>
+    {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
 <body class="theme-anti" data-theme="dark">
@@ -190,6 +198,7 @@ def build_homepage(ts):
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <title>Miniatyrer och Antiart</title>
+    {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
 <body class="theme-home" data-theme="dark">
@@ -242,6 +251,7 @@ def artist_hub(filename, body_class, title, subtitle, logo, artist_key, items, t
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
+    {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
 <body class="{body_class}" data-theme="dark">
@@ -367,6 +377,7 @@ def bygg():
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <title>{artist_name} - {display_category(item['cat'])}</title>
+    {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
 <body class="{theme_class}" data-theme="dark">
