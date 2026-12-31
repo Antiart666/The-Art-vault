@@ -725,6 +725,23 @@ body:has(.hub) .top-shell {
     transform: scaleX(-1) scale(1.1);
 }
 
+@media (max-width: 768px) {
+    .hub-card .arrow-logo,
+    #lightbox .arrow-logo {
+        width: 24px;
+        height: 36px;
+    }
+
+    /* 48px håller knappen lätt att träffa med fingret men täcker mindre av konsten. */
+    #lb-prev, #lb-next {
+        width: 48px;
+        height: 48px;
+    }
+
+    #lb-prev { left: 6px; }
+    #lb-next { right: 6px; }
+}
+
 .hub-card:hover,
 .hub-card:focus-visible {
     transform: translateY(-4px);
