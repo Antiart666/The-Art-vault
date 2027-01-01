@@ -91,15 +91,15 @@ class GalleryBuildTest(unittest.TestCase):
             parser.feed(about)
             self.assertEqual(parser.paragraphs["sv"], [
                 "Hej, vad roligt att du har hittat hit!",
-                "På den här sidan har jag samlat de tavlor och annat som jag har skapat de senaste åren. Ända sedan jag var barn har jag haft ett stort intresse för bild, både rörlig och stilla. Jag tror att jag har inspirerats lika mycket av Monty Python och allsköns popkultur som av skräckfilm och annan konst.",
+                "På den här sidan har jag samlat de tavlor och annat som jag har skapat de senaste åren. Sedan barnsben har jag haft ett stort intresse för bild, både rörlig och stilla. Inspirationen är lika delar Monty Python, allsköns popkultur som av skräckfilm, litteratur och annan konst.",
                 "Jag målar främst med akryl för att få fram de bilder jag ser i huvudet. Det blir en salig blandning av montage, absurda sammankopplingar och landskap som ofta innehåller något oväntat. Trots att de flesta av mina tavlor är små till storleken är motiven desto större. Jag hoppas att du som tittar på mina bilder får anledning att le lite – och upptäcka det stora i det lilla formatet.",
                 "Skriv gärna något i gästboken!",
                 "/ Antichrister",
             ])
             self.assertEqual(parser.paragraphs["en"], [
-                "Hi, and welcome – I’m really glad you found your way here!",
-                "On this page, I’ve gathered the paintings and other pieces I’ve created over the past few years. Ever since I was a kid, I’ve been fascinated by imagery, both moving and still. I like to think I’ve been just as inspired by Monty Python and all kinds of pop culture as I have by horror movies and traditional art.",
-                "I mainly work with acrylics to bring the images inside my head to life. The result is an eclectic mix of montages, absurd juxtapositions, and landscapes that often hide something unexpected. Even though most of my paintings are small in size, the subjects are anything but. I hope my work gives you a reason to smile – and lets you see the big picture in the small format.",
+                "Hi, so glad you found your way here!",
+                "On this page, I've gathered the paintings and other creations I've made over the past few years. Ever since childhood, I've had a deep fascination with imagery, both moving and still. My inspiration is equal parts Monty Python and all manner of pop culture, as well as horror cinema, literature, and other art.",
+                "I work primarily in acrylics to bring the images I see in my head to life. The result is a wild mix of montages, absurd juxtapositions, and landscapes that often hide something unexpected. Even though most of my paintings are small in size, the subjects are all the bigger. I hope that as you look through my work, you'll find reason to smile—and discover something grand in the small format.",
                 "Feel free to leave a note in the guestbook!",
                 "/ Antichrister",
             ])
