@@ -35,6 +35,15 @@ begin
 end;
 $$;
 
+create or replace function public.art_vault_visitor_count()
+returns bigint
+language sql
+security definer
+set search_path = ''
+as $$
+    select count(*) from art_vault_private.visitors;
+$$;
+
 create or replace function public.art_vault_messages(page_number integer)
 returns table (name text, message text, created_at timestamptz)
 language plpgsql
@@ -67,8 +76,10 @@ end;
 $$;
 
 revoke all on function public.art_vault_visit(uuid) from public;
+revoke all on function public.art_vault_visitor_count() from public;
 revoke all on function public.art_vault_messages(integer) from public;
 revoke all on function public.art_vault_add_message(text, text) from public;
 grant execute on function public.art_vault_visit(uuid) to anon, authenticated;
+grant execute on function public.art_vault_visitor_count() to anon, authenticated;
 grant execute on function public.art_vault_messages(integer) to anon, authenticated;
 grant execute on function public.art_vault_add_message(text, text) to anon, authenticated;

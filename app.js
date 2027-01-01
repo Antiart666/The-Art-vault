@@ -27,14 +27,27 @@ async function serviceCall(functionName, body) {
 
 async function initVisitorCount() {
     const counter = document.getElementById('visitor-count');
-    if (!counter || !serviceConfigured()) return;
+    if (!counter) return;
     try {
-        let visitor = localStorage.getItem('art-vault-visitor');
-        if (!visitor) {
-            visitor = crypto.randomUUID();
-            localStorage.setItem('art-vault-visitor', visitor);
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('ignore') === '0') {
+            localStorage.removeItem('ignore_visitor');
+        } else if (params.get('ignore') === '1' || params.get('me') === '1') {
+            localStorage.setItem('ignore_visitor', 'true');
         }
-        const count = await serviceCall('art_vault_visit', { visitor_id: visitor });
+
+        if (!serviceConfigured()) return;
+        let count;
+        if (localStorage.getItem('ignore_visitor') === 'true') {
+            count = await serviceCall('art_vault_visitor_count', {});
+        } else {
+            let visitor = localStorage.getItem('art-vault-visitor');
+            if (!visitor) {
+                visitor = crypto.randomUUID();
+                localStorage.setItem('art-vault-visitor', visitor);
+            }
+            count = await serviceCall('art_vault_visit', { visitor_id: visitor });
+        }
         if (!Number.isSafeInteger(count) || count < 0) throw new Error('Ogiltigt antal besökare');
         counter.textContent = `Unika besökare: ${count.toLocaleString('sv-SE')}`;
     } catch (error) {

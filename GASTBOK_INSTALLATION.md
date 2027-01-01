@@ -16,6 +16,12 @@ räknas därför som ett nytt besök. Identifieraren sparas i `localStorage` och
 hos Supabase; informera besökarna och inhämta eventuellt nödvändigt samtycke
 enligt de regler som gäller för webbplatsen.
 
+För att undanta dina egna besök, öppna valfri sida med `?ignore=1` (eller
+`?me=1`). Inställningen gäller tills du öppnar en sida med `?ignore=0`, och
+sparas separat i varje webbläsare/profil. Den tar inte bort tidigare räknade
+besök. För befintliga installationer måste `supabase.sql` köras igen i
+Supabases SQL Editor innan den undantagna webbläsaren kan visa besöksantalet.
+
 Gästboken är offentlig och inlägg publiceras direkt utan moderering eller
 automatiskt spamskydd. Namn, hälsning och datum lagras hos Supabase. Ägaren
 ansvarar för att informera om behandlingen, bevaka inlägg och vid behov ta
