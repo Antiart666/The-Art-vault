@@ -80,6 +80,10 @@ class GalleryBuildTest(unittest.TestCase):
             self.assertIn('src="logga med bild.png?v=2"', index)
             self.assertNotIn('class="about-language"', index)
             self.assertNotIn('class="about-signature"', index)
+            home_intro = index.split('<main class="home-galleries">', 1)[1].split(
+                '<div class="home-grid">', 1)[0]
+            self.assertIn('<h1 class="visually-hidden">The Art Vault</h1>', home_intro)
+            self.assertNotIn('<p', home_intro)
             about = (root / "om-antiart.html").read_text(encoding="utf-8")
             header = about.split("</header>", 1)[0]
             for url in ("index.html", "antiart_tavlor_paintings.html",

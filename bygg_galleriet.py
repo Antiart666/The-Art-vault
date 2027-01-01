@@ -264,8 +264,7 @@ def build_homepage(ts, anti_items):
 <body class="theme-anti hub-anti">
     {app_bar('index.html')}
     <main class="home-galleries">
-        <h1>Antiart</h1>
-        <p>Måleri, mixed media och miniart i flera kategorier.</p>
+        <h1 class="visually-hidden">The Art Vault</h1>
         <div class="home-grid">
             {cards}
             <a class="hub-card" href="om-antiart.html">
