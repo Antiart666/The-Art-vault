@@ -179,7 +179,7 @@ def app_bar(current_url, extra_items=()):
 
     links = "\n                ".join(nav_link(url, label) for url, label in items)
     return f"""<header class="top-shell">
-        <img src="logga med bild.png" alt="Logga" class="top-shell-image" decoding="async" />
+        <img src="logga med bild.png?v=2" alt="Logga" class="top-shell-image" decoding="async" />
         <div class="top-shell-controls">
             <nav class="top-nav" aria-label="Huvudnavigation">
                 {links}

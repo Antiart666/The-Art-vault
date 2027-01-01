@@ -57,6 +57,7 @@ class GalleryBuildTest(unittest.TestCase):
             )
             index = (root / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="om-antiart.html"', index)
+            self.assertIn('src="logga med bild.png?v=2"', index)
             self.assertNotIn('class="about-language"', index)
             self.assertNotIn('class="about-signature"', index)
             about = (root / "om-antiart.html").read_text(encoding="utf-8")
