@@ -59,13 +59,31 @@
 
 .footer-vault-logo {
     width: auto;
-    height: 55px;
+    height: 123.75px;
+    flex-shrink: 0;
     transition: filter 0.2s ease;
 }
 
 .footer-links a:hover .footer-vault-logo,
 .footer-links a:focus-visible .footer-vault-logo {
     filter: drop-shadow(0 0 5px var(--gold));
+}
+
+@media (max-width: 560px) {
+    .footer-links {
+        gap: 16px;
+    }
+
+    .footer-links a {
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-links a:first-child {
+        flex-direction: column;
+    }
 }
 
 .guestbook {
