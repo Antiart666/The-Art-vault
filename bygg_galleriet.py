@@ -37,6 +37,7 @@ VISA_LOSTROM = False
 
 # Mapparna i listan visas tillsammans i ett galleri under Antiart.
 PAINTINGS_FOLDERS = ["Mixed_Media", "Original", "Paintings"]
+PAINTINGS_COVER = "Antiart_tavlor/Original/Scooter of the gods.jpg"
 
 
 def load_sizes():
@@ -193,14 +194,16 @@ LIGHTBOX_HTML = f"""
 FOOTER_HTML = """
     <footer class="site-footer">
         <nav class="footer-links" aria-label="Externa länkar">
-            <a href="https://the-vault-of-antichrister.vercel.app/" target="_blank" rel="noopener noreferrer"><img class="footer-vault-logo" src="vault-logo.png" alt="The Vault of Antichrister" /><span aria-hidden="true">The Vault of Antichrister</span></a>
-            <a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #d4af37;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-              <span style="white-space: nowrap; text-decoration: none;">antichrister_antiart</span>
+            <a href="https://the-vault-of-antichrister.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="footer-icon"><img class="footer-vault-logo" src="vault-logo.png" alt="The Vault of Antichrister" /></span><span aria-hidden="true">The Vault of Antichrister</span></a>
+            <a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer">
+              <span class="footer-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </span>
+              <span>antichrister_antiart</span>
             </a>
         </nav>
         <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
@@ -467,6 +470,10 @@ def bygg():
     for folder, categories in data.items():
         for cat_name in sorted(categories.keys(), key=lambda name: sort_text(display_category(name))):
             item = {"folder": folder, "cat": cat_name, "url": slug_page(folder, cat_name), "cover": categories[cat_name][0]["src"]}
+            if folder == "Antiart_tavlor" and cat_name == "Paintings":
+                if not os.path.isfile(PAINTINGS_COVER):
+                    raise FileNotFoundError(f"Omslagsbilden saknas: {PAINTINGS_COVER}")
+                item["cover"] = url_path(PAINTINGS_COVER)
             if "Antiart" in folder:
                 anti_categories.append(item)
             else:

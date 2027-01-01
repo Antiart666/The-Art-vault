@@ -35,7 +35,7 @@
 .footer-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     gap: 20px 24px;
     margin-bottom: 14px;
@@ -59,15 +59,29 @@
     text-decoration: none;
 }
 
+.footer-links a span {
+    white-space: nowrap;
+}
+
 .footer-links a:hover,
 .footer-links a:focus-visible {
     color: var(--gold-light);
 }
 
-.footer-vault-logo {
+.footer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+}
+
+.footer-icon img,
+.footer-icon svg {
     width: auto;
-    height: 92.8125px;
-    flex-shrink: 0;
+    height: 36px;
+}
+
+.footer-vault-logo {
     transition: filter 0.2s ease;
 }
 

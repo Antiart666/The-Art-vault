@@ -170,6 +170,7 @@ class GalleryBuildTest(unittest.TestCase):
             image("Antiart_tavlor/Mixed_Media/same.jpg", b"old")
             image("Antiart_tavlor/Mixed_Media/duplicate.jpg", b"same content")
             image("Antiart_tavlor/Mixed_Media/old.jpg", b"old unique")
+            image("Antiart_tavlor/Original/Scooter of the gods.jpg", b"scooter")
             image("Antiart_tavlor/Miniart/small.jpg", b"miniart")
             image("Loströms_miniatyrer/Miniart/other.jpg", b"other miniart")
             image("Loströms_miniatyrer/Bord/older.jpg", b"older")
@@ -195,22 +196,22 @@ class GalleryBuildTest(unittest.TestCase):
                 footer = page_html.split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
                 self.assertIn(
                     '<a href="https://the-vault-of-antichrister.vercel.app/" target="_blank" rel="noopener noreferrer">'
-                    '<img class="footer-vault-logo" src="vault-logo.png" alt="The Vault of Antichrister" />'
+                    '<span class="footer-icon"><img class="footer-vault-logo" src="vault-logo.png" alt="The Vault of Antichrister" /></span>'
                     '<span aria-hidden="true">The Vault of Antichrister</span></a>',
                     footer, page,
                 )
                 self.assertIn(
-                    '<a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer" '
-                    'style="display: inline-flex; flex-direction: column; align-items: center; gap: 6px; '
-                    'text-decoration: none; color: #d4af37;">\n'
-                    '              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" '
+                    '<a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer">\n'
+                    '              <span class="footer-icon">\n'
+                    '                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" '
                     'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
                     'stroke-linejoin="round" aria-hidden="true">\n'
-                    '                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>\n'
-                    '                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>\n'
-                    '                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>\n'
-                    '              </svg>\n'
-                    '              <span style="white-space: nowrap; text-decoration: none;">antichrister_antiart</span>\n'
+                    '                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>\n'
+                    '                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>\n'
+                    '                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>\n'
+                    '                </svg>\n'
+                    '              </span>\n'
+                    '              <span>antichrister_antiart</span>\n'
                     '            </a>',
                     footer, page,
                 )
@@ -219,6 +220,11 @@ class GalleryBuildTest(unittest.TestCase):
                 self.assertNotIn('data-theme-toggle', page_html, page)
             guestbook = (root / "gastbok.html").read_text(encoding="utf-8")
             index = (root / "index.html").read_text(encoding="utf-8")
+            self.assertIn(
+                '<a class="hub-card" href="antiart_tavlor_paintings.html">'
+                '<img src="Antiart_tavlor/Original/Scooter of the gods.jpg"',
+                index,
+            )
             self.assertIn('<body class="theme-anti hub-anti">', index)
             self.assertIn("<h2>Om Antiart</h2>", index)
             self.assertIn('content="0; url=index.html"', (root / "val_anti.html").read_text(encoding="utf-8"))
@@ -260,6 +266,7 @@ class GalleryBuildTest(unittest.TestCase):
                 "Antiart_tavlor/Paintings/new %23name.jpg",
                 "Antiart_tavlor/Original/same.jpg",
                 "Antiart_tavlor/Mixed_Media/old.jpg",
+                "Antiart_tavlor/Original/Scooter of the gods.jpg",
             ])
             self.assertEqual(gallery("miniatyrer_bord.html"), [
                 "Loströms_miniatyrer/Bord/newer.jpg",
@@ -319,6 +326,14 @@ class GalleryBuildTest(unittest.TestCase):
             self.assertIn("/antiart_tavlor_paintings.html</loc>", sitemap)
             for hidden in ("val_anti", "val_suss", "miniatyrer_bord", "mixed_media"):
                 self.assertNotIn(hidden, sitemap)
+
+            (root / "Antiart_tavlor/Original/Scooter of the gods.jpg").unlink()
+            result = subprocess.run(
+                ["python", str(root / SCRIPT.name)], cwd=root,
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Omslagsbilden saknas", result.stderr)
 
 
 if __name__ == "__main__":
