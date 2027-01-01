@@ -194,7 +194,7 @@ FOOTER_HTML = """
     <footer class="site-footer">
         <nav class="footer-links" aria-label="Externa länkar">
             <a href="https://the-vault-of-antichrister.vercel.app/" target="_blank" rel="noopener noreferrer"><img class="footer-vault-logo" src="vault-logo.png" alt="The Vault of Antichrister" /><span aria-hidden="true">The Vault of Antichrister</span></a>
-            <a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer">Instagram (@antichrister_antiart)</a>
+            <a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@antichrister_antiart)"><svg class="footer-instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg><span class="footer-instagram-name">antichrister_antiart</span></a>
         </nav>
         <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
     </footer>

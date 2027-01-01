@@ -200,10 +200,12 @@ class GalleryBuildTest(unittest.TestCase):
                     footer, page,
                 )
                 self.assertIn(
-                    '<a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer">'
-                    'Instagram (@antichrister_antiart)</a>',
+                    '<a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer" '
+                    'aria-label="Instagram (@antichrister_antiart)">'
+                    '<svg class="footer-instagram-icon"',
                     footer, page,
                 )
+                self.assertIn('<span class="footer-instagram-name">antichrister_antiart</span></a>', footer, page)
                 self.assertIn('href="gastbok.html"', page_html, page)
                 self.assertIn('<meta name="color-scheme" content="dark" />', page_html, page)
                 self.assertNotIn('data-theme-toggle', page_html, page)
