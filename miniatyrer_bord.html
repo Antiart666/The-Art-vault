@@ -11,56 +11,29 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d1117">
     <meta name="apple-mobile-web-app-title" content="The Art Vault">
-    <link rel="stylesheet" href="style.css?v=17fd3a6e" />
+    <link rel="stylesheet" href="style.css?v=cf31a5c2" />
 </head>
 <body class="theme-lostrom">
-    
     <header class="top-shell">
         <img src="logga med bild.png" alt="Logga" class="top-shell-image" decoding="async" />
         <div class="top-shell-controls">
             <nav class="top-nav" aria-label="Huvudnavigation">
-                <a class="btn " href="index.html">Hem</a>
-                <a class="btn accent" href="val_suss.html">Miniatyrer</a>
-                <a class="btn " href="val_anti.html">Antiart</a>
-                <a class="btn " href="gastbok.html">Gästbok</a>
+                <a class="btn" href="index.html">Hem</a>
+                <a class="btn" href="antiart_tavlor_paintings.html">Paintings</a>
+                <a class="btn" href="antiart_tavlor_miniart.html">Miniart</a>
+                <a class="btn" href="antiart_tavlor_diverse.html">Diverse</a>
+                <a class="btn" href="gastbok.html">Gästbok</a>
+                <a class="btn accent" aria-current="page" href="miniatyrer_bord.html">Bord</a>
+                <a class="btn" href="miniatyrer_dioraman.html">Dioraman</a>
+                <a class="btn" href="utställning_wadköping_samling.html">Samling</a>
             </nav>
         </div>
     </header>
-    
-    
-    <div id="drawer" class="drawer">
-        <h3>Miniatyrer arkiv</h3>
-        <div class="drawer-links"><a class="active" href="miniatyrer_bord.html">Bord</a><a class="" href="miniatyrer_dioraman.html">Dioraman</a><a class="" href="utställning_wadköping_samling.html">Samling</a></div>
-        <div class="drawer-links" style="margin-top:10px;">
-            <a href="index.html">Hem</a>
-            <a href="val_suss.html">Miniatyrer nav</a>
-            <a href="val_anti.html">Antiart nav</a>
-            <a href="gastbok.html">Gästbok</a>
-        </div>
-    </div>
-    <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
-    
     <main class="page">
-        
-    <aside class="desktop-sidebar">
-        <h3>Miniatyrer arkiv</h3>
-        <div class="drawer-links"><a class="active" href="miniatyrer_bord.html">Bord</a><a class="" href="miniatyrer_dioraman.html">Dioraman</a><a class="" href="utställning_wadköping_samling.html">Samling</a></div>
-        <div class="drawer-links" style="margin-top:10px;">
-            <a href="index.html">Hem</a>
-        </div>
-    </aside>
-    
         <section class="content">
             <section class="gallery-grid"><article class="card gallery-card" onclick="openLightbox('Loströms_miniatyrer/Bord/140724-1.jpg', '140724-1', currentGallery)"><div class="gallery-media"><img src="Loströms_miniatyrer/Bord/140724-1.jpg" alt="140724-1" loading="lazy" decoding="async" /></div><div class="gallery-title">140724-1</div></article><article class="card gallery-card" onclick="openLightbox('Loströms_miniatyrer/Bord/140724-2.jpg', '140724-2', currentGallery)"><div class="gallery-media"><img src="Loströms_miniatyrer/Bord/140724-2.jpg" alt="140724-2" loading="lazy" decoding="async" /></div><div class="gallery-title">140724-2</div></article><article class="card gallery-card" onclick="openLightbox('Loströms_miniatyrer/Bord/140724-5.jpg', '140724-5', currentGallery)"><div class="gallery-media"><img src="Loströms_miniatyrer/Bord/140724-5.jpg" alt="140724-5" loading="lazy" decoding="async" /></div><div class="gallery-title">140724-5</div></article><article class="card gallery-card" onclick="openLightbox('Loströms_miniatyrer/Bord/140724-7.jpg', '140724-7', currentGallery)"><div class="gallery-media"><img src="Loströms_miniatyrer/Bord/140724-7.jpg" alt="140724-7" loading="lazy" decoding="async" /></div><div class="gallery-title">140724-7</div></article></section>
         </section>
     </main>
-    
-    <nav class="bottom-nav">
-        <a class="" href="index.html">Hem</a>
-        <a class="active" href="val_suss.html">Artister</a>
-        <button type="button" onclick="toggleDrawer()">Meny</button>
-    </nav>
-    
     
 <div id="lightbox">
     <button id="lb-close" class="lb-btn" onclick="closeLightbox()">x</button>
@@ -76,7 +49,8 @@
     <footer class="site-footer">
         <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
     </footer>
-    <script src="app.js?v=17fd3a6e"></script>
+
+    <script src="app.js?v=cf31a5c2"></script>
     <script>const currentGallery = [{"src": "Lostr\u00f6ms_miniatyrer/Bord/140724-1.jpg", "title": "140724-1"}, {"src": "Lostr\u00f6ms_miniatyrer/Bord/140724-2.jpg", "title": "140724-2"}, {"src": "Lostr\u00f6ms_miniatyrer/Bord/140724-5.jpg", "title": "140724-5"}, {"src": "Lostr\u00f6ms_miniatyrer/Bord/140724-7.jpg", "title": "140724-7"}];</script>
 </body>
 </html>

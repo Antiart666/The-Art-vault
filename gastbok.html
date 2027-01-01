@@ -10,33 +10,21 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d1117">
     <meta name="apple-mobile-web-app-title" content="The Art Vault">
-    <link rel="stylesheet" href="style.css?v=22dc3112" />
+    <link rel="stylesheet" href="style.css?v=cf31a5c2" />
 </head>
 <body class="theme-anti">
-
     <header class="top-shell">
         <img src="logga med bild.png" alt="Logga" class="top-shell-image" decoding="async" />
         <div class="top-shell-controls">
             <nav class="top-nav" aria-label="Huvudnavigation">
-                <a class="btn " href="index.html">Hem</a>
-                <a class="btn " href="val_anti.html">Antiart</a>
-                <a class="btn accent" href="gastbok.html">Gästbok</a>
+                <a class="btn" href="index.html">Hem</a>
+                <a class="btn" href="antiart_tavlor_paintings.html">Paintings</a>
+                <a class="btn" href="antiart_tavlor_miniart.html">Miniart</a>
+                <a class="btn" href="antiart_tavlor_diverse.html">Diverse</a>
+                <a class="btn accent" aria-current="page" href="gastbok.html">Gästbok</a>
             </nav>
         </div>
     </header>
-
-
-    <div id="drawer" class="drawer">
-        <h3>Meny</h3>
-        <div class="drawer-links"></div>
-        <div class="drawer-links" style="margin-top:10px;">
-            <a href="index.html">Hem</a>
-            <a href="val_anti.html">Antiart nav</a>
-            <a href="gastbok.html">Gästbok</a>
-        </div>
-    </div>
-    <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
-
     <main class="guestbook">
         <header class="guestbook-heading">
             <h1>Gästbok</h1>
@@ -68,17 +56,10 @@
         </section>
     </main>
 
-    <nav class="bottom-nav">
-        <a class="" href="index.html">Hem</a>
-        <a class="" href="val_anti.html">Gallerier</a>
-        <button type="button" onclick="toggleDrawer()">Meny</button>
-    </nav>
-
-
     <footer class="site-footer">
         <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
     </footer>
 
-    <script src="app.js?v=22dc3112"></script>
+    <script src="app.js?v=cf31a5c2"></script>
 </body>
 </html>

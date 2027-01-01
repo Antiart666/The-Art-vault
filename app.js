@@ -208,25 +208,9 @@ function initSwipe() {
     lb.addEventListener('touchcancel', () => { start = null; });
 }
 
-function showActivePill() {
-    const menu = document.querySelector('.desktop-sidebar .drawer-links');
-    const active = menu && menu.querySelector('a.active');
-    if (active) menu.scrollLeft = active.offsetLeft - (menu.clientWidth - active.offsetWidth) / 2;
-}
-
-function toggleDrawer(force) {
-    const drawer = document.getElementById('drawer');
-    const backdrop = document.getElementById('drawer-backdrop');
-    if (!drawer || !backdrop) return;
-    const openState = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
-    drawer.classList.toggle('open', openState);
-    backdrop.classList.toggle('open', openState);
-}
-
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeLightbox();
-        toggleDrawer(false);
     }
     if (e.key === 'ArrowRight') changeImg(1);
     if (e.key === 'ArrowLeft') changeImg(-1);
@@ -234,7 +218,6 @@ document.addEventListener('keydown', (e) => {
 
 document.addEventListener('DOMContentLoaded', () => {
     initSwipe();
-    showActivePill();
     initVisitorCount();
     initGuestbook();
 });

@@ -104,8 +104,27 @@ class GalleryBuildTest(unittest.TestCase):
                 self.assertIn('<meta name="color-scheme" content="dark" />', page_html, page)
                 self.assertNotIn('data-theme-toggle', page_html, page)
             guestbook = (root / "gastbok.html").read_text(encoding="utf-8")
-            anti_hub = (root / "val_anti.html").read_text(encoding="utf-8")
-            self.assertIn('<body class="theme-anti hub-anti">', anti_hub)
+            index = (root / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<body class="theme-anti hub-anti">', index)
+            self.assertIn("<h2>Om Antiart</h2>", index)
+            self.assertIn('content="0; url=index.html"', (root / "val_anti.html").read_text(encoding="utf-8"))
+            for page, active in (
+                ("index.html", "index.html"),
+                ("antiart_tavlor_paintings.html", "antiart_tavlor_paintings.html"),
+                ("antiart_tavlor_miniart.html", "antiart_tavlor_miniart.html"),
+                ("gastbok.html", "gastbok.html"),
+                ("miniatyrer_bord.html", "miniatyrer_bord.html"),
+            ):
+                page_html = (root / page).read_text(encoding="utf-8")
+                header = page_html.split("</header>", 1)[0]
+                for url in ("index.html", "antiart_tavlor_paintings.html",
+                            "antiart_tavlor_miniart.html", "antiart_tavlor_diverse.html",
+                            "gastbok.html"):
+                    self.assertIn(f'href="{url}"', header, page)
+                self.assertIn(f'aria-current="page" href="{active}"', header, page)
+                self.assertNotIn('class="desktop-sidebar"', page_html, page)
+                self.assertNotIn('class="bottom-nav"', page_html, page)
+                self.assertNotIn('id="drawer"', page_html, page)
             self.assertNotIn("hub-anti", (root / "antiart_tavlor_paintings.html").read_text(encoding="utf-8"))
             self.assertNotIn("hub-anti", (root / "val_suss.html").read_text(encoding="utf-8"))
             for marker in ('id="guestbook-form"', 'id="guestbook-prev"',
@@ -159,7 +178,7 @@ class GalleryBuildTest(unittest.TestCase):
             self.assertNotIn("size", by_title["old"])
             self.assertNotIn("size", by_title["untracked"])
 
-            # Dolt läge: inga länkar, och Loströms sidor skrivs inte över.
+            # Dolt läge: inga länkar från Antiart, men även dolda sidor byggs om.
             (root / SCRIPT.name).write_text(
                 source.replace("VISA_LOSTROM = True", "VISA_LOSTROM = False"),
                 encoding="utf-8",
@@ -171,7 +190,10 @@ class GalleryBuildTest(unittest.TestCase):
                 capture_output=True, text=True,
             )
             for page in ("val_suss.html", "miniatyrer_bord.html"):
-                self.assertEqual((root / page).read_text(encoding="utf-8"), "orörd")
+                page_html = (root / page).read_text(encoding="utf-8")
+                self.assertNotEqual(page_html, "orörd")
+                self.assertNotIn('class="desktop-sidebar"', page_html)
+                self.assertIn('href="antiart_tavlor_paintings.html"', page_html)
             for page in ("index.html", "val_anti.html", "antiart_tavlor_paintings.html"):
                 html = (root / page).read_text(encoding="utf-8")
                 self.assertNotIn('href="val_suss.html"', html)
