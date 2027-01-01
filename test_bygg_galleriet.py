@@ -273,6 +273,12 @@ class GalleryBuildTest(unittest.TestCase):
             index = (root / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="antiart_tavlor_miniart.html"', index)
 
+            # Dolda sidor och omdirigeringar hör inte hemma i sidkartan.
+            sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertIn("/antiart_tavlor_paintings.html</loc>", sitemap)
+            for hidden in ("val_anti", "val_suss", "miniatyrer_bord", "mixed_media"):
+                self.assertNotIn(hidden, sitemap)
+
 
 if __name__ == "__main__":
     unittest.main()

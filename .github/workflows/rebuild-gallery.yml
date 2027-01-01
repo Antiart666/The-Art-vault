@@ -31,7 +31,7 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Bygg och pusha ändrade HTML-filer
+      - name: Bygg och pusha ändrade sidor
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,9 +41,9 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python bygg_galleriet.py
-            git add -- '*.html'
+            git add -- '*.html' robots.txt sitemap.xml
             if git diff --cached --quiet; then
-              echo "Inga HTML-filer har ändrats."
+              echo "Inga sidor har ändrats."
               exit 0
             fi
             git commit -m "chore: rebuild gallery [skip ci]"

@@ -3,6 +3,7 @@ import html
 import json
 import os
 import subprocess
+from urllib.parse import quote
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -96,15 +97,52 @@ ICON_HEAD = """<link rel="icon" type="image/png" href="favicon.png">
     <meta name="apple-mobile-web-app-title" content="The Art Vault">"""
 
 
+SITE_URL = "https://the-art-vault-six.vercel.app"
+
+DESCRIPTIONS = {
+    "index.html": "Antiarts konstgalleri: akrylmålningar, miniart och diverse konst. Titta runt i The Art Vault och skriv gärna i gästboken.",
+    "om-antiart.html": "Om Antiart – konstnären bakom The Art Vault, som främst målar i akryl: montage, absurda sammankopplingar och oväntade landskap.",
+    "gastbok.html": "Gästboken i Antiarts konstgalleri The Art Vault. Läs hälsningar eller lämna en egen.",
+    "antiart_tavlor_paintings.html": "Paintings – målningar av Antiart, främst i akryl, i konstgalleriet The Art Vault.",
+    "antiart_tavlor_miniart.html": "Miniart – Antiarts små konstverk, de flesta cirka 6 x 9 cm, i konstgalleriet The Art Vault.",
+    "antiart_tavlor_diverse.html": "Diverse konst av Antiart i konstgalleriet The Art Vault.",
+}
+
+
+def page_url(filename):
+    return f"{SITE_URL}/" if filename == "index.html" else f"{SITE_URL}/{quote(filename)}"
+
+
+def seo_head(filename, title):
+    description = DESCRIPTIONS.get(filename, f"{title} – bilder från Antiarts konstgalleri The Art Vault.")
+    return (
+        f'<meta name="description" content="{html.escape(description)}" />\n'
+        f'    <link rel="canonical" href="{page_url(filename)}" />'
+    )
+
+
+def write_search_files(filenames):
+    urls = "".join(f"  <url><loc>{page_url(name)}</loc></url>\n" for name in filenames)
+    with open("sitemap.xml", "w", encoding="utf-8") as out:
+        out.write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}</urlset>\n"
+        )
+    with open("robots.txt", "w", encoding="utf-8") as out:
+        out.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+
 def redirect_page(filename, target, ts, label, active):
     # Gamla länkar och bokmärken ska fortsätta fungera.
-    html = f"""<!DOCTYPE html>
+    page = f"""<!DOCTYPE html>
 <html lang="sv">
 <head>
     <meta charset="UTF-8" />
     <meta name="color-scheme" content="dark" />
     <meta http-equiv="refresh" content="0; url={target}" />
     <title>Sidan har flyttat</title>
+    <link rel="canonical" href="{page_url(target)}" />
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
@@ -117,7 +155,7 @@ def redirect_page(filename, target, ts, label, active):
 </html>
 """
     with open(filename, "w", encoding="utf-8") as out:
-        out.write(html)
+        out.write(page)
 
 
 def asset_version():
@@ -197,7 +235,8 @@ def build_homepage(ts, anti_items):
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <title>Antiart</title>
+    <title>Antiart – konstgalleri | The Art Vault</title>
+    {seo_head('index.html', 'Antiart')}
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
@@ -230,6 +269,7 @@ def build_about_page(ts):
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <title>Om Antiart – The Art Vault</title>
+    {seo_head('om-antiart.html', 'Om Antiart')}
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
@@ -296,7 +336,8 @@ def artist_hub(filename, body_class, title, subtitle, portrait, artist_key, item
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <title>{title}</title>
+    <title>{title} – The Art Vault</title>
+    {seo_head(filename, title)}
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
@@ -332,6 +373,7 @@ def build_guestbook(ts):
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <title>Gästbok – The Art Vault</title>
+    {seo_head('gastbok.html', 'Gästbok')}
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
@@ -485,7 +527,8 @@ def bygg():
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <title>{artist_name} - {display_category(item['cat'])}</title>
+    <title>{artist_name} - {display_category(item['cat'])} | The Art Vault</title>
+    {seo_head(item['url'], f"{artist_name} - {display_category(item['cat'])}")}
     {ICON_HEAD}
     <link rel="stylesheet" href="style.css?v={ts}" />
 </head>
@@ -509,6 +552,14 @@ def bygg():
     if "Paintings" in data.get("Antiart_tavlor", {}):
         for old_name in ("Mixed_Media", "Original"):
             redirect_page(slug_page("Antiart_tavlor", old_name), slug_page("Antiart_tavlor", "Paintings"), ts, "Paintings", "antiart_tavlor_paintings.html")
+
+    # Omdirigeringar och dolda sidor ska inte med i sidkartan.
+    public_pages = ["index.html", "om-antiart.html", "gastbok.html"]
+    public_pages += [item["url"] for item in hub_order(anti_categories)]
+    if VISA_LOSTROM and lostrom_categories:
+        public_pages.append("val_suss.html")
+        public_pages += [item["url"] for item in hub_order(lostrom_categories)]
+    write_search_files(public_pages)
     print("Klart! Portalen är ombyggd med artistsektioner och mobilnavigering.")
 
 
