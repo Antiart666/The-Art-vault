@@ -194,7 +194,14 @@ FOOTER_HTML = """
     <footer class="site-footer">
         <nav class="footer-links" aria-label="Externa länkar">
             <a href="https://the-vault-of-antichrister.vercel.app/" target="_blank" rel="noopener noreferrer"><img class="footer-vault-logo" src="vault-logo.png" alt="The Vault of Antichrister" /><span aria-hidden="true">The Vault of Antichrister</span></a>
-            <a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@antichrister_antiart)"><svg class="footer-instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg><span class="footer-instagram-name">antichrister_antiart</span></a>
+            <a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #d4af37;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span style="white-space: nowrap; text-decoration: none;">antichrister_antiart</span>
+            </a>
         </nav>
         <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
     </footer>

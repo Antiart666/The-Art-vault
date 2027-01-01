@@ -76,15 +76,6 @@
     filter: drop-shadow(0 0 5px var(--gold));
 }
 
-.footer-instagram-icon {
-    width: 36px;
-    height: 36px;
-}
-
-.footer-instagram-name {
-    white-space: nowrap;
-}
-
 .guestbook {
     width: min(820px, 100%);
     margin: 0 auto;

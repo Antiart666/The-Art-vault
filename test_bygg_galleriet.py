@@ -201,11 +201,19 @@ class GalleryBuildTest(unittest.TestCase):
                 )
                 self.assertIn(
                     '<a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer" '
-                    'aria-label="Instagram (@antichrister_antiart)">'
-                    '<svg class="footer-instagram-icon"',
+                    'style="display: inline-flex; flex-direction: column; align-items: center; gap: 6px; '
+                    'text-decoration: none; color: #d4af37;">\n'
+                    '              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" '
+                    'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+                    'stroke-linejoin="round" aria-hidden="true">\n'
+                    '                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>\n'
+                    '                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>\n'
+                    '                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>\n'
+                    '              </svg>\n'
+                    '              <span style="white-space: nowrap; text-decoration: none;">antichrister_antiart</span>\n'
+                    '            </a>',
                     footer, page,
                 )
-                self.assertIn('<span class="footer-instagram-name">antichrister_antiart</span></a>', footer, page)
                 self.assertIn('href="gastbok.html"', page_html, page)
                 self.assertIn('<meta name="color-scheme" content="dark" />', page_html, page)
                 self.assertNotIn('data-theme-toggle', page_html, page)
