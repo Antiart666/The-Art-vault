@@ -56,9 +56,19 @@ class GalleryBuildTest(unittest.TestCase):
                 capture_output=True, text=True,
             )
             index = (root / "index.html").read_text(encoding="utf-8")
-            self.assertIn('href="#om-antiart"', index)
+            self.assertIn('href="om-antiart.html"', index)
+            self.assertNotIn('class="about-language"', index)
+            self.assertNotIn('class="about-signature"', index)
+            about = (root / "om-antiart.html").read_text(encoding="utf-8")
+            header = about.split("</header>", 1)[0]
+            for url in ("index.html", "antiart_tavlor_paintings.html",
+                        "antiart_tavlor_miniart.html", "antiart_tavlor_diverse.html",
+                        "gastbok.html"):
+                self.assertIn(f'href="{url}"', header)
+            self.assertLess(about.index('lang="sv"', about.index('class="about-language"')),
+                            about.index('lang="en"', about.index('class="about-language"')))
             parser = PresentationParser()
-            parser.feed(index)
+            parser.feed(about)
             self.assertEqual(parser.paragraphs["sv"], [
                 "Hej, vad roligt att du har hittat hit!",
                 "På den här sidan har jag samlat de tavlor och annat som jag har skapat de senaste åren. Ända sedan jag var barn har jag haft ett stort intresse för bild, både rörlig och stilla. Jag tror att jag har inspirerats lika mycket av Monty Python och allsköns popkultur som av skräckfilm och annan konst.",
@@ -88,12 +98,12 @@ class GalleryBuildTest(unittest.TestCase):
                     capture_output=True, text=True,
                 )
                 versions = []
-                for page in ("index.html", "val_anti.html"):
+                for page in ("index.html", "val_anti.html", "om-antiart.html"):
                     html = (root / page).read_text(encoding="utf-8")
                     match = re.search(r'href="style\.css\?v=([0-9a-f]+)"', html)
                     self.assertIsNotNone(match, page)
                     versions.append(match.group(1))
-                self.assertEqual(versions[0], versions[1])
+                self.assertEqual(len(set(versions)), 1)
                 return versions[0]
 
             original = build_versions()

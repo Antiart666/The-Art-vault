@@ -208,14 +208,36 @@ def build_homepage(ts, anti_items):
         <p>Måleri, mixed media och miniart i flera kategorier.</p>
         <div class="home-grid">
             {cards}
-            <a class="hub-about" href="#om-antiart">
+            <a class="hub-about" href="om-antiart.html">
                 <img src="antichrister.jpg" alt="Porträtt, Antiart" decoding="async" />
                 <h2>Om Antiart</h2>
                 <p>Läs mer om Antiart</p>
             </a>
         </div>
+    </main>
+{FOOTER_HTML}
+    <script src="app.js?v={ts}"></script>
+</body>
+</html>
+"""
+
+
+def build_about_page(ts):
+    return f"""<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Om Antiart – The Art Vault</title>
+    {ICON_HEAD}
+    <link rel="stylesheet" href="style.css?v={ts}" />
+</head>
+<body class="theme-anti">
+    {app_bar('om-antiart.html')}
+    <main class="about-page">
         <section class="about-story" id="om-antiart" aria-labelledby="about-title">
-            <h2 id="about-title">Om Antiart</h2>
+            <h1 id="about-title">Om Antiart</h1>
             <div class="about-language" lang="sv">
                 <p>Hej, vad roligt att du har hittat hit!</p>
                 <p>På den här sidan har jag samlat de tavlor och annat som jag har skapat de senaste åren. Ända sedan jag var barn har jag haft ett stort intresse för bild, både rörlig och stilla. Jag tror att jag har inspirerats lika mycket av Monty Python och allsköns popkultur som av skräckfilm och annan konst.</p>
@@ -402,6 +424,9 @@ def bygg():
 
     with open("index.html", "w", encoding="utf-8") as home_file:
         home_file.write(build_homepage(ts, anti_categories))
+
+    with open("om-antiart.html", "w", encoding="utf-8") as about_file:
+        about_file.write(build_about_page(ts))
 
     with open("gastbok.html", "w", encoding="utf-8") as guestbook_file:
         guestbook_file.write(build_guestbook(ts))
