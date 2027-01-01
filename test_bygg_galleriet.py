@@ -14,6 +14,25 @@ SCRIPT = Path(__file__).with_name("bygg_galleriet.py")
 
 
 class GalleryBuildTest(unittest.TestCase):
+    def test_google_verification_file_survives_build(self):
+        name = "googlec60cbe2d5f543c36.html"
+        verification = SCRIPT.with_name(name)
+        expected = verification.read_bytes()
+        self.assertEqual(expected.rstrip(b"\r\n"), f"google-site-verification: {name}".encode())
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            shutil.copy(SCRIPT, root / SCRIPT.name)
+            shutil.copy(verification, root / name)
+            for asset in ("style.css", "app.js"):
+                (root / asset).write_text("", encoding="utf-8")
+            for _ in range(2):
+                subprocess.run(
+                    ["python", str(root / SCRIPT.name)], cwd=root, check=True,
+                    capture_output=True, text=True,
+                )
+                self.assertEqual((root / name).read_bytes(), expected)
+
     def test_bilingual_presentation_survives_build(self):
         class PresentationParser(HTMLParser):
             def __init__(self):
