@@ -1307,6 +1307,12 @@ img {
 .home-grid .hub-about p {
     margin: 8px 12px 16px;
     line-height: 1.6;
+    min-height: 3.2em;
+}
+
+.home-grid .hub-about:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
 }
 
 @media (max-width: 900px) {
@@ -1322,5 +1328,72 @@ img {
 
     .home-grid {
         gap: 12px;
+    }
+}
+
+.about-story {
+    max-width: 760px;
+    margin: 48px auto 0;
+    padding: clamp(20px, 4vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+}
+
+.about-story h2 {
+    margin: 0 0 20px;
+    color: var(--gold);
+    text-align: center;
+}
+
+.about-story .about-language p {
+    margin: 0 0 1em;
+    line-height: 1.65;
+}
+
+.about-language + .about-language {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.about-signature {
+    width: 110px;
+    max-width: 100%;
+    height: auto;
+    margin: 16px auto 0;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.35));
+}
+
+@media (max-width: 768px) {
+    .home-grid {
+        gap: 12px;
+    }
+
+    .home-grid .hub-card img:not(.arrow-logo),
+    .home-grid .hub-about img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .home-grid .hub-card-title {
+        padding: 8px 10px;
+        font-size: 1rem;
+    }
+
+    .home-grid .hub-card .arrow-logo {
+        width: 26px;
+        height: 39px;
+    }
+
+    .home-grid .hub-about h2 {
+        margin: 8px 10px 0;
+        font-size: 1.1rem;
+    }
+
+    .home-grid .hub-about p {
+        margin: 4px 10px 8px;
+        line-height: 1.35;
+        font-size: 0.9rem;
+        min-height: 0;
     }
 }

@@ -190,7 +190,6 @@ def app_bar(current_url, extra_items=()):
 
 def build_homepage(ts, anti_items):
     cards = "".join(hub_card(item) for item in hub_order(anti_items))
-    about_title, about_text = PRESENTATIONER["anti"]
     return f"""
 <!DOCTYPE html>
 <html lang="sv">
@@ -209,12 +208,30 @@ def build_homepage(ts, anti_items):
         <p>Måleri, mixed media och miniart i flera kategorier.</p>
         <div class="home-grid">
             {cards}
-            <aside class="hub-about">
+            <a class="hub-about" href="#om-antiart">
                 <img src="antichrister.jpg" alt="Porträtt, Antiart" decoding="async" />
-                <h2>{about_title}</h2>
-                <p>{about_text}</p>
-            </aside>
+                <h2>Om Antiart</h2>
+                <p>Läs mer om Antiart</p>
+            </a>
         </div>
+        <section class="about-story" id="om-antiart" aria-labelledby="about-title">
+            <h2 id="about-title">Om Antiart</h2>
+            <div class="about-language" lang="sv">
+                <p>Hej, vad roligt att du har hittat hit!</p>
+                <p>På den här sidan har jag samlat de tavlor och annat som jag har skapat de senaste åren. Ända sedan jag var barn har jag haft ett stort intresse för bild, både rörlig och stilla. Jag tror att jag har inspirerats lika mycket av Monty Python och allsköns popkultur som av skräckfilm och annan konst.</p>
+                <p>Jag målar främst med akryl för att få fram de bilder jag ser i huvudet. Det blir en salig blandning av montage, absurda sammankopplingar och landskap som ofta innehåller något oväntat. Trots att de flesta av mina tavlor är små till storleken är motiven desto större. Jag hoppas att du som tittar på mina bilder får anledning att le lite – och upptäcka det stora i det lilla formatet.</p>
+                <p>Skriv gärna något i gästboken!</p>
+                <p>/ Antichrister</p>
+            </div>
+            <div class="about-language" lang="en">
+                <p>Hi, and welcome – I’m really glad you found your way here!</p>
+                <p>On this page, I’ve gathered the paintings and other pieces I’ve created over the past few years. Ever since I was a kid, I’ve been fascinated by imagery, both moving and still. I like to think I’ve been just as inspired by Monty Python and all kinds of pop culture as I have by horror movies and traditional art.</p>
+                <p>I mainly work with acrylics to bring the images inside my head to life. The result is an eclectic mix of montages, absurd juxtapositions, and landscapes that often hide something unexpected. Even though most of my paintings are small in size, the subjects are anything but. I hope my work gives you a reason to smile – and lets you see the big picture in the small format.</p>
+                <p>Feel free to leave a note in the guestbook!</p>
+                <p>/ Antichrister</p>
+            </div>
+            <img class="about-signature" src="logga gild.png" alt="Antichristers signaturlogga" decoding="async" />
+        </section>
     </main>
 {FOOTER_HTML}
     <script src="app.js?v={ts}"></script>
@@ -225,7 +242,6 @@ def build_homepage(ts, anti_items):
 
 # ÄNDRA PRESENTATIONSTEXT HÄR. HTML-sidorna skrivs över vid varje bygge.
 PRESENTATIONER = {
-    "anti": ("Om Antiart", "Här kommer en kort presentation om Antiart..."),
     "lostrom": ("Om Loströms Miniatyrer", "Här kommer en kort presentation om Loströms Miniatyrer..."),
 }
 

@@ -1,4 +1,5 @@
 import ast
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,67 @@ SCRIPT = Path(__file__).with_name("bygg_galleriet.py")
 
 
 class GalleryBuildTest(unittest.TestCase):
+    def test_bilingual_presentation_survives_build(self):
+        class PresentationParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.language = None
+                self.in_paragraph = False
+                self.paragraphs = {"sv": [], "en": []}
+                self.signature_after_english = False
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == "div" and attrs.get("class") == "about-language":
+                    self.language = attrs["lang"]
+                if tag == "p" and self.language:
+                    self.in_paragraph = True
+                    self.paragraphs[self.language].append("")
+                if tag == "img" and attrs.get("class") == "about-signature":
+                    self.signature_after_english = (
+                        self.paragraphs["en"][-1] == "/ Antichrister"
+                        and attrs.get("src") == "logga gild.png"
+                    )
+
+            def handle_data(self, data):
+                if self.in_paragraph:
+                    self.paragraphs[self.language][-1] += data
+
+            def handle_endtag(self, tag):
+                if tag == "p":
+                    self.in_paragraph = False
+                if tag == "div":
+                    self.language = None
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            shutil.copy(SCRIPT, root / SCRIPT.name)
+            for asset in ("style.css", "app.js"):
+                (root / asset).write_text("", encoding="utf-8")
+            subprocess.run(
+                ["python", str(root / SCRIPT.name)], cwd=root, check=True,
+                capture_output=True, text=True,
+            )
+            index = (root / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="#om-antiart"', index)
+            parser = PresentationParser()
+            parser.feed(index)
+            self.assertEqual(parser.paragraphs["sv"], [
+                "Hej, vad roligt att du har hittat hit!",
+                "På den här sidan har jag samlat de tavlor och annat som jag har skapat de senaste åren. Ända sedan jag var barn har jag haft ett stort intresse för bild, både rörlig och stilla. Jag tror att jag har inspirerats lika mycket av Monty Python och allsköns popkultur som av skräckfilm och annan konst.",
+                "Jag målar främst med akryl för att få fram de bilder jag ser i huvudet. Det blir en salig blandning av montage, absurda sammankopplingar och landskap som ofta innehåller något oväntat. Trots att de flesta av mina tavlor är små till storleken är motiven desto större. Jag hoppas att du som tittar på mina bilder får anledning att le lite – och upptäcka det stora i det lilla formatet.",
+                "Skriv gärna något i gästboken!",
+                "/ Antichrister",
+            ])
+            self.assertEqual(parser.paragraphs["en"], [
+                "Hi, and welcome – I’m really glad you found your way here!",
+                "On this page, I’ve gathered the paintings and other pieces I’ve created over the past few years. Ever since I was a kid, I’ve been fascinated by imagery, both moving and still. I like to think I’ve been just as inspired by Monty Python and all kinds of pop culture as I have by horror movies and traditional art.",
+                "I mainly work with acrylics to bring the images inside my head to life. The result is an eclectic mix of montages, absurd juxtapositions, and landscapes that often hide something unexpected. Even though most of my paintings are small in size, the subjects are anything but. I hope my work gives you a reason to smile – and lets you see the big picture in the small format.",
+                "Feel free to leave a note in the guestbook!",
+                "/ Antichrister",
+            ])
+            self.assertTrue(parser.signature_after_english)
+
     def test_stylesheet_cache_version_changes_with_css(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
