@@ -261,10 +261,9 @@ def build_homepage(ts, anti_items):
         <p>Måleri, mixed media och miniart i flera kategorier.</p>
         <div class="home-grid">
             {cards}
-            <a class="hub-about" href="om-antiart.html">
+            <a class="hub-card" href="om-antiart.html">
                 <img src="antichrister.jpg" alt="Porträtt, Antiart" decoding="async" />
-                <h2>Om Antiart</h2>
-                <p>Läs mer om Antiart</p>
+                <h2 class="hub-card-title">Om Antiart{arrow_logo("Nästa")}</h2>
             </a>
         </div>
     </main>

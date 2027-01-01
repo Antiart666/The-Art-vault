@@ -838,6 +838,7 @@ img {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    margin: 0;
     padding: 14px 16px;
     font-family: var(--serif);
     font-size: 1.25rem;
@@ -1331,8 +1332,7 @@ img {
     margin-top: 18px;
 }
 
-.home-grid .hub-card,
-.home-grid .hub-about {
+.home-grid .hub-card {
     width: 100%;
     min-width: 0;
     height: 100%;
@@ -1342,8 +1342,7 @@ img {
     box-shadow: var(--gallery-shadow);
 }
 
-.home-grid .hub-card img:not(.arrow-logo),
-.home-grid .hub-about img {
+.home-grid .hub-card img:not(.arrow-logo) {
     width: 100%;
     height: auto;
     max-height: none;
@@ -1352,25 +1351,6 @@ img {
     padding: 0;
     margin: 0;
     border-radius: 0;
-}
-
-.home-grid .hub-about {
-    padding: 0;
-}
-
-.home-grid .hub-about h2 {
-    margin: 16px 12px 0;
-}
-
-.home-grid .hub-about p {
-    margin: 8px 12px 16px;
-    line-height: 1.6;
-    min-height: 3.2em;
-}
-
-.home-grid .hub-about:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 4px;
 }
 
 @media (max-width: 900px) {
@@ -1434,8 +1414,7 @@ img {
         gap: 12px;
     }
 
-    .home-grid .hub-card img:not(.arrow-logo),
-    .home-grid .hub-about img {
+    .home-grid .hub-card img:not(.arrow-logo) {
         aspect-ratio: 4 / 3;
     }
 
@@ -1447,17 +1426,5 @@ img {
     .home-grid .hub-card .arrow-logo {
         width: 26px;
         height: 39px;
-    }
-
-    .home-grid .hub-about h2 {
-        margin: 8px 10px 0;
-        font-size: 1.1rem;
-    }
-
-    .home-grid .hub-about p {
-        margin: 4px 10px 8px;
-        line-height: 1.35;
-        font-size: 0.9rem;
-        min-height: 0;
     }
 }

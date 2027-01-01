@@ -226,7 +226,15 @@ class GalleryBuildTest(unittest.TestCase):
                 index,
             )
             self.assertIn('<body class="theme-anti hub-anti">', index)
-            self.assertIn("<h2>Om Antiart</h2>", index)
+            self.assertIn(
+                '<a class="hub-card" href="om-antiart.html">\n'
+                '                <img src="antichrister.jpg" alt="Porträtt, Antiart" decoding="async" />\n'
+                '                <h2 class="hub-card-title">Om Antiart'
+                '<img class="arrow-logo" src="logga gild.png" alt="Nästa" /></h2>\n'
+                '            </a>',
+                index,
+            )
+            self.assertNotIn("Läs mer om Antiart", index)
             self.assertIn('content="0; url=index.html"', (root / "val_anti.html").read_text(encoding="utf-8"))
             for page, active in (
                 ("index.html", "index.html"),
