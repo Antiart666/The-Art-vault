@@ -192,6 +192,10 @@ LIGHTBOX_HTML = f"""
 
 FOOTER_HTML = """
     <footer class="site-footer">
+        <nav class="footer-links" aria-label="Externa länkar">
+            <a href="https://the-vault-of-antichrister.vercel.app/" target="_blank" rel="noopener noreferrer">The Vault of Antichrister</a>
+            <a href="https://www.instagram.com/antichrister_antiart/" target="_blank" rel="noopener noreferrer">Instagram (@antichrister_antiart)</a>
+        </nav>
         <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
     </footer>
 """

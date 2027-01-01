@@ -187,11 +187,20 @@ class GalleryBuildTest(unittest.TestCase):
                 capture_output=True, text=True,
             )
 
-            for page in ("index.html", "val_anti.html", "val_suss.html",
+            for page in ("index.html", "om-antiart.html", "val_anti.html", "val_suss.html",
                          "antiart_tavlor_paintings.html", "miniatyrer_bord.html",
                          "gastbok.html"):
                 page_html = (root / page).read_text(encoding="utf-8")
                 self.assertIn('id="visitor-count"', page_html, page)
+                footer = page_html.split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
+                for url, label in (
+                    ("https://the-vault-of-antichrister.vercel.app/", "The Vault of Antichrister"),
+                    ("https://www.instagram.com/antichrister_antiart/", "Instagram (@antichrister_antiart)"),
+                ):
+                    self.assertIn(
+                        f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>',
+                        footer, page,
+                    )
                 self.assertIn('href="gastbok.html"', page_html, page)
                 self.assertIn('<meta name="color-scheme" content="dark" />', page_html, page)
                 self.assertNotIn('data-theme-toggle', page_html, page)

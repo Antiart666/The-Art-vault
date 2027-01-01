@@ -32,6 +32,27 @@
     letter-spacing: 0.02em;
 }
 
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    margin-bottom: 14px;
+}
+
+.footer-links a {
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
 .guestbook {
     width: min(820px, 100%);
     margin: 0 auto;
