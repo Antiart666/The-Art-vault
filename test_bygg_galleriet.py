@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from urllib.robotparser import RobotFileParser
 
 
 SCRIPT = Path(__file__).with_name("bygg_galleriet.py")
@@ -187,6 +188,25 @@ class GalleryBuildTest(unittest.TestCase):
                 ["python", str(root / SCRIPT.name)], cwd=root, check=True,
                 capture_output=True, text=True,
             )
+
+            robots = RobotFileParser()
+            robots.parse((root / "robots.txt").read_text(encoding="utf-8").splitlines())
+            for bot in ("GPTBot", "ChatGPT-User", "CCBot", "anthropic-ai", "ClaudeBot",
+                        "Google-Extended", "Applebot-Extended", "Bytespider", "FacebookBot"):
+                self.assertFalse(robots.can_fetch(bot, "/image.jpg"), bot)
+            for bot in ("Googlebot", "Googlebot-Image", "Bingbot"):
+                self.assertTrue(robots.can_fetch(bot, "/image.jpg"), bot)
+            self.assertEqual(robots.site_maps(), ["https://the-art-vault-six.vercel.app/sitemap.xml"])
+
+            for page in root.glob("*.html"):
+                page_html = page.read_text(encoding="utf-8")
+                head = page_html.split("<head>", 1)[1].split("</head>", 1)[0]
+                self.assertIn('<meta name="robots" content="noai, noimageai">', head, page.name)
+                self.assertIn('<meta name="copyright" content="© Antichrister / Antiart. All rights reserved.">', head, page.name)
+                footer = page_html.split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
+                self.assertTrue(footer.strip().endswith(
+                    '<p class="footer-copyright">© 2027 Antiart / Antichrister. All rights reserved. No AI training permitted.</p>'
+                ), page.name)
 
             for page in ("index.html", "om-antiart.html", "val_anti.html", "val_suss.html",
                          "antiart_tavlor_paintings.html", "miniatyrer_bord.html",

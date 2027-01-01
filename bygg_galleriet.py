@@ -91,7 +91,9 @@ def merge_paintings(categories):
         categories["Paintings"] = unique
 
 
-ICON_HEAD = """<link rel="icon" type="image/png" href="favicon.png">
+ICON_HEAD = """<meta name="robots" content="noai, noimageai">
+    <meta name="copyright" content="© Antichrister / Antiart. All rights reserved.">
+    <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d1117">
@@ -131,7 +133,11 @@ def write_search_files(filenames):
             f"{urls}</urlset>\n"
         )
     with open("robots.txt", "w", encoding="utf-8") as out:
-        out.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+        out.write("User-agent: *\nAllow: /\n\n")
+        for bot in ("GPTBot", "ChatGPT-User", "CCBot", "anthropic-ai", "ClaudeBot",
+                    "Google-Extended", "Applebot-Extended", "Bytespider", "FacebookBot"):
+            out.write(f"User-agent: {bot}\nDisallow: /\n\n")
+        out.write(f"Sitemap: {SITE_URL}/sitemap.xml\n")
 
 
 def redirect_page(filename, target, ts, label, active):
@@ -207,6 +213,7 @@ FOOTER_HTML = """
             </a>
         </nav>
         <span id="visitor-count" aria-live="polite">Besöksräknaren är inte tillgänglig.</span>
+        <p class="footer-copyright">© 2027 Antiart / Antichrister. All rights reserved. No AI training permitted.</p>
     </footer>
 """
 
