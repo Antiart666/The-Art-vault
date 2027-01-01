@@ -35,12 +35,16 @@
 .footer-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 8px 24px;
     margin-bottom: 14px;
 }
 
 .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     color: var(--gold);
     font-family: var(--serif);
     font-size: 1rem;
@@ -51,6 +55,17 @@
 .footer-links a:focus-visible {
     color: var(--gold-light);
     text-decoration: underline;
+}
+
+.footer-vault-logo {
+    width: auto;
+    height: 55px;
+    transition: filter 0.2s ease;
+}
+
+.footer-links a:hover .footer-vault-logo,
+.footer-links a:focus-visible .footer-vault-logo {
+    filter: drop-shadow(0 0 5px var(--gold));
 }
 
 .guestbook {
