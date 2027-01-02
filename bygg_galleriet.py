@@ -39,6 +39,41 @@ VISA_LOSTROM = False
 PAINTINGS_FOLDERS = ["Mixed_Media", "Original", "Paintings"]
 PAINTINGS_COVER = "Antiart_tavlor/Original/Scooter of the gods.jpg"
 
+# Filnamn i önskad visningsordning; övriga målningar behåller sin vanliga ordning.
+PAINTINGS_FIRST = [
+    "Washday of the gods (1).jpg",
+    "Diver among infinite stars.jpg",
+    "Scooter of the gods.jpg",
+    "Legs in vortex.jpg",
+    "Pew pew!.jpg",
+    "the icequeeen is a poser.jpg",
+    "Abstract hell - The Throne.jpg",
+    "Abstact hell Firestorm.jpg",
+    "Clash at the lighthouse.jpg",
+    "Skip the sunrise.jpg",
+    "There goes the neighbourhood.jpg",
+    "Varde Ljus.jpg",
+    "The mighty foot of the Lord!.jpg",
+    "Gigants playing in nature.jpg",
+    "Goatzilla.jpg",
+    "I love Hjo!.jpg",
+    "Sänka skepp.jpg",
+    "Into the woods.jpg",
+    "Light after death 1.jpg",
+    "Light after death 2.jpg",
+    "Kärlek över Stjärnstigen 5, Laxå!.jpg",
+    "Love at the lake.jpg",
+    "Making the clouds.jpg",
+    "Morfar Ture och jag på Ålandsvägen 86 i Laxå.jpg",
+    "Pocketing the sunball.jpg",
+    "Rome 1 - Paraplytallar vid circus maximus.jpg",
+    "Rome 2 - Via Guliana.jpg",
+    "Rom 3 - Flygning över Pantheon.jpg",
+    "Rom 4 - Vila vid Forum Romanum.jpg",
+    "Slaget vid Hönö.jpg",
+    "What happens in the wood stays in the woods!.jpg",
+]
+
 
 def load_sizes():
     sizes = {}
@@ -88,6 +123,8 @@ def merge_paintings(categories):
             names.add(name)
             hashes.add(digest)
             unique.append(image)
+        priority = {name: index for index, name in enumerate(PAINTINGS_FIRST)}
+        unique.sort(key=lambda image: priority.get(os.path.basename(image["path"]), len(priority)))
         categories["Paintings"] = unique
 
 

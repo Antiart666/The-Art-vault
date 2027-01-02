@@ -175,6 +175,7 @@ class GalleryBuildTest(unittest.TestCase):
             image("Antiart_tavlor/Mixed_Media/same.jpg", b"old")
             image("Antiart_tavlor/Mixed_Media/duplicate.jpg", b"same content")
             image("Antiart_tavlor/Mixed_Media/old.jpg", b"old unique")
+            image("Antiart_tavlor/Mixed_Media/Washday of the gods (1).jpg", b"washday")
             image("Antiart_tavlor/Original/Scooter of the gods.jpg", b"scooter")
             image("Antiart_tavlor/Miniart/small.jpg", b"miniart")
             image("Loströms_miniatyrer/Miniart/other.jpg", b"other miniart")
@@ -183,6 +184,7 @@ class GalleryBuildTest(unittest.TestCase):
 
             image("Antiart_tavlor/Original/same.jpg", b"different content")
             image("Antiart_tavlor/Paintings/new #name.jpg", b"same content")
+            image("Antiart_tavlor/Mixed_Media/Pew pew!.jpg", b"pew")
             image("Loströms_miniatyrer/Bord/newer.jpg", b"newer")
             commit(1700000100)
             untracked = image("Antiart_tavlor/Original/untracked.jpg", b"untracked")
@@ -294,11 +296,13 @@ class GalleryBuildTest(unittest.TestCase):
                 return [item["src"] for item in images]
 
             self.assertEqual(gallery("antiart_tavlor_paintings.html"), [
+                "Antiart_tavlor/Mixed_Media/Washday of the gods (1).jpg",
+                "Antiart_tavlor/Original/Scooter of the gods.jpg",
+                "Antiart_tavlor/Mixed_Media/Pew pew!.jpg",
                 "Antiart_tavlor/Original/untracked.jpg",
                 "Antiart_tavlor/Paintings/new %23name.jpg",
                 "Antiart_tavlor/Original/same.jpg",
                 "Antiart_tavlor/Mixed_Media/old.jpg",
-                "Antiart_tavlor/Original/Scooter of the gods.jpg",
             ])
             self.assertEqual(gallery("miniatyrer_bord.html"), [
                 "Loströms_miniatyrer/Bord/newer.jpg",
