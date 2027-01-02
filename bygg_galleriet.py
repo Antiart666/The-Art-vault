@@ -74,6 +74,38 @@ PAINTINGS_FIRST = [
     "What happens in the wood stays in the woods!.jpg",
 ]
 
+DISPLAY_TITLE_OVERRIDES = {
+    "Antiart_tavlor/Mixed_Media/the icequeeen is a poser.jpg": "The ice queen is a poser",
+    "Antiart_tavlor/Original/Abstact hell Firestorm.jpg": "Abstract hell Firestorm",
+    "Antiart_tavlor/Mixed_Media/Abstact hell #3.jpg": "Abstract hell #3",
+    "Antiart_tavlor/Mixed_Media/Gigants playing in nature.jpg": "Giants playing in nature",
+    "Antiart_tavlor/Mixed_Media/A bent man empowers a gigant leap for a woman!.jpg": "A bent man empowers a giant leap for a woman!",
+    "Antiart_tavlor/Original/The last AI guards envying the Tree of knowlage.jpg": "The last AI guards envying the Tree of knowledge",
+    "Antiart_tavlor/Mixed_Media/Monster in autum.jpg": "Monster in autumn",
+    "Antiart_tavlor/Mixed_Media/Sorry to disturbe yor art!.jpg": "Sorry to disturb your art!",
+    "Antiart_tavlor/Mixed_Media/When none hears the the tree falls in hte forset, they emerge! Ver 2.jpg": "When no one hears the tree fall in the forest, they emerge! Ver 2",
+    "Antiart_tavlor/Mixed_Media/Dont skip legday.jpg": "Don't skip leg day",
+    "Antiart_tavlor/Mixed_Media/Reading at Draculas castle.jpg": "Reading at Dracula's castle",
+    "Antiart_tavlor/Mixed_Media/As long as we are entertained we don´t care about anyone else.png": "As long as we are entertained we don't care about anyone else",
+    "Antiart_tavlor/Mixed_Media/STOPP! Min kropp...jpg": "STOPP! Min kropp...",
+    "Antiart_tavlor/Mixed_Media/A ride in the sky2.jpg": "A ride in the sky 2",
+    "Antiart_tavlor/Mixed_Media/A yuletide icebath.jpg": "A yuletide ice bath",
+    "Antiart_tavlor/Mixed_Media/Rome 1 - Paraplytallar vid circus maximus.jpg": "Rome 1 - Paraplytallar vid Circus Maximus",
+    "Antiart_tavlor/Miniart/Im outta here.jpg": "I'm outta here",
+    "Antiart_tavlor/Miniart/Troble in paradise.jpg": "Trouble in paradise",
+    "Antiart_tavlor/Miniart/a helping hand.jpg": "A helping hand",
+    "Antiart_tavlor/Miniart/a helping hand 2.jpg": "A helping hand 2",
+    "Antiart_tavlor/Miniart/small abstract.jpg": "Small abstract",
+    "Antiart_tavlor/Miniart/walking on sunshine.jpg": "Walking on sunshine",
+    "Antiart_tavlor/Diverse/Bang bang  (1).jpg": "Bang bang (1)",
+    "Antiart_tavlor/Diverse/Bang bang  (2).jpg": "Bang bang (2)",
+    "Antiart_tavlor/Diverse/Bang bang  (3).jpg": "Bang bang (3)",
+    "Antiart_tavlor/Diverse/Powerslave1.jpg": "Powerslave 1",
+    "Antiart_tavlor/Diverse/Powerslave2.jpg": "Powerslave 2",
+    "Antiart_tavlor/Diverse/bi i bild.jpg": "Bi i bild",
+    "Antiart_tavlor/Diverse/ziggy 1.jpg": "Ziggy 1",
+}
+
 
 def load_sizes():
     sizes = {}
@@ -506,6 +538,12 @@ def bygg():
                 data[target][cat_name] = found
 
     merge_paintings(data.get("Antiart_tavlor", {}))
+    for categories in data.values():
+        for images in categories.values():
+            for image in images:
+                relative_path = image["path"].replace("\\", "/")
+                if relative_path in DISPLAY_TITLE_OVERRIDES:
+                    image["title"] = DISPLAY_TITLE_OVERRIDES[relative_path]
 
     anti_categories = []
     lostrom_categories = []

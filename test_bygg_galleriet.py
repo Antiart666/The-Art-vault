@@ -176,7 +176,10 @@ class GalleryBuildTest(unittest.TestCase):
             image("Antiart_tavlor/Mixed_Media/duplicate.jpg", b"same content")
             image("Antiart_tavlor/Mixed_Media/old.jpg", b"old unique")
             image("Antiart_tavlor/Mixed_Media/Washday of the gods (1).jpg", b"washday")
+            image("Antiart_tavlor/Mixed_Media/A ride in the sky2.jpg", b"sky")
             image("Antiart_tavlor/Original/Scooter of the gods.jpg", b"scooter")
+            image("Antiart_tavlor/Miniart/Im outta here.jpg", b"im outta here")
+            image("Antiart_tavlor/Diverse/Bang bang  (1).jpg", b"bang bang")
             image("Antiart_tavlor/Miniart/small.jpg", b"miniart")
             image("Loströms_miniatyrer/Miniart/other.jpg", b"other miniart")
             image("Loströms_miniatyrer/Bord/older.jpg", b"older")
@@ -302,8 +305,20 @@ class GalleryBuildTest(unittest.TestCase):
                 "Antiart_tavlor/Original/untracked.jpg",
                 "Antiart_tavlor/Paintings/new %23name.jpg",
                 "Antiart_tavlor/Original/same.jpg",
+                "Antiart_tavlor/Mixed_Media/A ride in the sky2.jpg",
                 "Antiart_tavlor/Mixed_Media/old.jpg",
             ])
+            for page, title, src in (
+                ("antiart_tavlor_paintings.html", "A ride in the sky 2",
+                 "Antiart_tavlor/Mixed_Media/A ride in the sky2.jpg"),
+                ("antiart_tavlor_miniart.html", "I'm outta here",
+                 "Antiart_tavlor/Miniart/Im outta here.jpg"),
+                ("antiart_tavlor_diverse.html", "Bang bang (1)",
+                 "Antiart_tavlor/Diverse/Bang bang  (1).jpg"),
+            ):
+                page_html = (root / page).read_text(encoding="utf-8")
+                self.assertIn(f'<div class="gallery-title">{title}</div>', page_html)
+                self.assertIn(f'src="{src}"', page_html)
             self.assertEqual(gallery("miniatyrer_bord.html"), [
                 "Loströms_miniatyrer/Bord/newer.jpg",
                 "Loströms_miniatyrer/Bord/older.jpg",
